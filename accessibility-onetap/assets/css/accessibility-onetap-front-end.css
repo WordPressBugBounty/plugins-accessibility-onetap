@@ -635,6 +635,7 @@ nav.onetap-accessibility.onetap-plugin-onetap header {
 nav.onetap-accessibility.onetap-plugin-onetap section {
   padding: 0 !important;
   margin: 0 !important;
+  border: none !important;
 }
 
 nav.onetap-accessibility.onetap-plugin-onetap .onetap-container {
@@ -1304,7 +1305,7 @@ nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessib
   justify-content: space-between !important;
 }
 
-nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings .onetap-features-container .onetap-features .onetap-box-features .onetap-box-step-controls .onetap-new-level .onetap-title p.onetap-option-levels {
+nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings .onetap-features-container .onetap-features .onetap-box-features .onetap-box-step-controls .onetap-new-level .onetap-title .onetap-option-levels {
   display: none !important;
 }
 
@@ -1543,13 +1544,13 @@ nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessib
   word-break: normal !important;
 }
 
-nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings .onetap-features-container .onetap-features .onetap-box-features .onetap-box-feature .onetap-title p.onetap-option-levels {
+nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings .onetap-features-container .onetap-features .onetap-box-features .onetap-box-feature .onetap-title .onetap-option-levels {
   display: flex !important;
   margin: 0 !important;
   justify-content: center !important;
 }
 
-nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings .onetap-features-container .onetap-features .onetap-box-features .onetap-box-feature .onetap-title p.onetap-option-levels span.onetap-level {
+nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings .onetap-features-container .onetap-features .onetap-box-features .onetap-box-feature .onetap-title .onetap-option-levels span.onetap-level {
   height: 4px !important;
   background: #d4dae3 !important;
   width: 28.9px !important;
@@ -1558,7 +1559,7 @@ nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessib
   margin: 0 !important;
 }
 
-nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings .onetap-features-container .onetap-features .onetap-box-features .onetap-box-feature .onetap-title p.onetap-option-levels span.onetap-level.onetap-level2 {
+nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings .onetap-features-container .onetap-features .onetap-box-features .onetap-box-feature .onetap-title .onetap-option-levels span.onetap-level.onetap-level2 {
   margin: 0 2px !important;
 }
 
@@ -2321,21 +2322,72 @@ body.onetap_hide_stop_animations nav.onetap-accessibility.onetap-plugin-onetap .
     padding: 20px !important;
   }
 
-  nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings div.onetap-features-container .onetap-features .onetap-box-features button.onetap-box-feature .onetap-title p.onetap-option-levels {
+  nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings div.onetap-features-container .onetap-features .onetap-box-features button.onetap-box-feature .onetap-title .onetap-option-levels {
     justify-content: center !important;
   }
 
-  nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings div.onetap-features-container .onetap-features .onetap-box-features button.onetap-box-feature .onetap-title p.onetap-option-levels span.onetap-level {
+  nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings div.onetap-features-container .onetap-features .onetap-box-features button.onetap-box-feature .onetap-title .onetap-option-levels span.onetap-level {
     width: 20px !important;
   }
 
-  nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings div.onetap-features-container .onetap-features .onetap-box-features button.onetap-box-feature .onetap-title p.onetap-option-levels .onetap-heading {
+  nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings div.onetap-features-container .onetap-features .onetap-box-features button.onetap-box-feature .onetap-title .onetap-option-levels .onetap-heading {
     margin: 0 0 10px 0 !important;
   }
 
   nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings .onetap-reset-settings {
     padding: 20px 10px 73px 10px !important;
   }
+}
+
+.onetap-container-toggle button.onetap-toggle.onetap-toggle:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px #111 !important;
+  border-radius: 50% !important;
+}
+
+@media only screen and (max-width: 400px) {
+
+  .onetap-container-toggle .onetap-toggle {
+    margin-right: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .onetap-container-toggle .onetap-toggle img.design-size1,
+  .onetap-container-toggle .onetap-toggle img.design-size2,
+  .onetap-container-toggle .onetap-toggle img.design-size3 {
+    padding: 6px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+
+nav.onetap-accessibility.onetap-plugin-onetap h2.onetap-title,
+nav.onetap-accessibility.onetap-plugin-onetap h3.onetap-box-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  font: inherit !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+nav.onetap-accessibility.onetap-plugin-onetap h2.onetap-title::before, nav.onetap-accessibility.onetap-plugin-onetap h2.onetap-title::after,
+nav.onetap-accessibility.onetap-plugin-onetap h3.onetap-box-title::before,
+nav.onetap-accessibility.onetap-plugin-onetap h3.onetap-box-title::after {
+  content: none !important;
+}
+
+nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings header.onetap-header-top .onetap-close:focus-visible,
+nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .onetap-accessibility-settings header.onetap-header-top .onetap-languages:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px !important;
+}
+
+nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .toolbar-hide-duration .box-hide-duration form label:focus-within {
+  outline: 2px solid #0048FE !important;
+  outline-offset: 2px !important;
 }
 
 @media print {

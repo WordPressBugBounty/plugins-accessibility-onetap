@@ -224,9 +224,10 @@ class Accessibility_Onetap_Admin {
 	/**
 	 * Display review banner.
 	 *
-	 * Shown only on the Dashboard (Home) submenu. Shows a review banner with three action buttons:
+	 * Shown only on the Dashboard (Home) submenu, from five days after install.
+	 * Three action buttons:
 	 * - "Leave a Review": Redirects to review page and permanently disables banner
-	 * - "Maybe later": Dismisses banner and sets next show date to +14 days
+	 * - "Maybe later": Dismisses banner and sets next show date to +30 days
 	 * - "Don't show again": Dismisses banner and permanently disables it
 	 *
 	 * The banner respects existing database options and will not reset on plugin updates.
@@ -238,14 +239,14 @@ class Accessibility_Onetap_Admin {
 			return;
 		}
 
-		// Ensure the plugin has been in use for at least 14 days.
+		// Ensure the plugin has been in use for at least 5 days.
 		$install_timestamp = (int) get_option( 'onetap_install_timestamp', 0 );
 		if ( ! $install_timestamp ) {
 			return;
 		}
 
 		$current_time = time();
-		if ( ( $current_time - $install_timestamp ) < ( 14 * DAY_IN_SECONDS ) ) {
+		if ( ( $current_time - $install_timestamp ) < ( 5 * DAY_IN_SECONDS ) ) {
 			return;
 		}
 
@@ -466,15 +467,15 @@ class Accessibility_Onetap_Admin {
 	/**
 	 * AJAX handler for "Maybe later" action.
 	 *
-	 * Sets the next show date to +14 days from today.
+	 * Sets the next show date to +30 days from today.
 	 * This value is preserved and checked before showing the banner.
 	 */
 	public function ajax_handle_maybe_later() {
 		// Security check: Ensure nonce is valid.
 		check_ajax_referer( 'onetap-ajax-verification', 'mynonce' );
 
-		// Calculate next show date: +14 days from today.
-		$next_show_date = gmdate( 'Y-m-d H:i:s', strtotime( '+14 days' ) );
+		// Calculate next show date: +30 days from today.
+		$next_show_date = gmdate( 'Y-m-d H:i:s', strtotime( '+30 days' ) );
 
 		// Update the next show date option.
 		// This will be checked in display_review_banner() before showing.
@@ -501,273 +502,6 @@ class Accessibility_Onetap_Admin {
 			// Only update if not already set - prevents reset on updates.
 			update_option( 'onetap_review_banner_disabled', true );
 		}
-
-		// Terminate the AJAX request.
-		wp_send_json( array( 'success' => true ) );
-		wp_die();
-	}
-
-	/**
-	 * Display admin notice.
-	 */
-	public function display_admin_notice() {
-		$get_cookie_disable_admin_notices = isset( $_COOKIE['onetap_disable_admin_notices'] ) ? sanitize_key( $_COOKIE['onetap_disable_admin_notices'] ) : '';
-		if ( 'disable' === $get_cookie_disable_admin_notices ) {
-			return;
-		}
-		?>
-		<div class="notice-success notice-onetap notice is-dismissible">
-			<div class="box" style="display: none;">
-				<div class="box-text">
-					<p>
-					<?php
-					esc_html_e(
-						"Hey!
-					We’re happy that you’re using OneTap. We'd like to take this opportunity to kindly ask for a 5-star rating on WordPress.",
-						'accessibility-onetap'
-					);
-					?>
-						</p>
-					<strong><?php esc_html_e( 'It would mean a lot to us.', 'accessibility-onetap' ); ?></strong>
-				</div>
-				<div class="box-btn">
-					<a class="onetap-button" href="https://wordpress.org/support/plugin/accessibility-onetap/reviews/#new-post" target="_blank"><?php esc_html_e( 'Ok, you deserve it', 'accessibility-onetap' ); ?></a>
-					<button class="outline already-did" type="button"><?php esc_html_e( 'Already did', 'accessibility-onetap' ); ?></button>
-					<a class="onetap-button outline" href="https://wponetap.com/feedback" target="_blank"><?php esc_html_e( 'No, it’s not  good enough', 'accessibility-onetap' ); ?></a>
-				</div>
-			</div>
-
-			<div class="otn-zya-notice otn-zya-notice--dismissible" data-notice_id="design_not_appearing">
-				<i class="otn-zya-notice__dismiss" role="button" aria-label="Diesen Hinweis ausblenden." tabindex="0"></i>
-
-				<div class="otn-zya-notice__aside-bg">
-					<div class="otn-zya-icon">
-					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 283.5 283.5" width="20" height="20">
-						<path d="M183.5 0H100C44.8 0 0 44.8 0 100v83.5c0 55.2 44.8 100 100 100h83.5c55.2 0 100-44.8 100-100V100c0-55.2-44.8-100-100-100Zm-55.2 61.5c19.6-14.9 41.7 7.2 26.8 26.8-19.6 14.9-41.7-7.2-26.8-26.8Zm80.7 46.7-42.9 9.7c-1.9.4-3.3 2-3.3 3.9 0 28.3 4.8 50.3 14.1 77.1l5.1 14.6c1.8 5.4-1.1 11.1-6.6 12.9-1.1.4 1 .5-3.4.5s-8.5-2.7-10-7L141.7 166l-20.3 53.9c-1.9 5.5-8.1 8.3-13.7 6.3-5.4-1.9-8.1-7.8-6.2-13.1l5-14.3c9.4-26.8 14.1-48.8 14.1-77.1s-1.4-3.5-3.3-3.9l-42.9-9.7c-5.1-1-8.7-5.6-7.9-10.6.8-5.2 5.9-8.7 11.3-7.7l35.6 5.5c18.7 2.9 37.8 2.9 56.6 0l35.6-5.5c5.3-.9 10.4 2.6 11.3 7.7.8 5-2.8 9.6-7.9 10.6Z" fill="#0048fe"/>
-					</svg>
-					</div>
-				</div>
-
-				<div class="otn-zya-notice__content">
-					<h3><?php esc_html_e( 'Hey! We’re happy that you’re using OneTap!', 'accessibility-onetap' ); ?></h3>
-					<p><?php esc_html_e( 'If OneTap helped you make your site more accessible, we’d truly appreciate a quick review – a good rating would mean a lot to us ❤️', 'accessibility-onetap' ); ?></p>
-
-					<a id="otn-link-rate-positive" href="https://wordpress.org/support/plugin/accessibility-onetap/reviews/#new-post" target="_blank">
-						<?php esc_html_e( 'Ok, you deserve it', 'accessibility-onetap' ); ?>
-					</a>
-					<a id="otn-link-rate-done" href="#" class="already-did">
-						<?php esc_html_e( 'Already did', 'accessibility-onetap' ); ?>
-					</a>
-					<a id="otn-link-rate-negative" href="https://wponetap.com/feedback" target="_blank">
-						<?php esc_html_e( 'No, it’s not good enough', 'accessibility-onetap' ); ?>
-					</a>
-				</div>
-			</div>
-		</div>
-		<style>
-		.notice-onetap .otn-zya-notice {
-			display: flex;
-			position: relative;
-			border: 1px solid #eee;
-			border-left: 4px solid #0048FE;
-			background-color: #fff;
-			font-family: Arial, sans-serif;
-			box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-		}
-
-		.notice-onetap .otn-zya-notice__dismiss {
-			position: absolute;
-			top: 0.75em;
-			right: 0.75em;
-			cursor: pointer;
-			font-size: 16px;
-			color: #3f444b;
-		}
-
-		.notice-onetap .otn-zya-notice__aside-bg {
-			background-color: #ECF1F7; /* gräuliches grün wie im Screenshot */
-			padding: 1em;
-			display: flex;
-			align-items: flex-start;
-			justify-content: center;
-		}
-
-		.notice-onetap .otn-zya-icon {
-			background-color: #fff; /* z. B. Schwarz für dunklen Kreis */
-			border-radius: 100%;
-
-			display: flex;
-			align-items: center;
-			justify-content: center;
-		}
-
-		.notice-onetap .otn-zya-notice__content {
-			background-color: #fff;
-			padding: 1em;
-			flex-grow: 1;
-		}
-
-		.notice-onetap .otn-zya-notice__content h3 {
-			margin: 0 0 0.5em;
-			font-size: 1rem;
-			font-weight: 600;
-			color: #1e1e1e;
-		}
-
-		.notice-onetap .otn-zya-notice__content p {
-			font-size: .875rem !important;
-			color: #3c434a;
-			margin-bottom: 0.75rem;
-		}
-
-		.notice-onetap .otn-zya-notice__content a {
-			color: 0048FE;
-			text-decoration: underline;
-			margin-bottom: 0.75rem;
-		}
-
-		.notice-onetap #otn-link-rate-positive {
-			display: inline-block;
-			text-decoration: none;
-			font-size: 13px;
-			line-height: 2.15384615;
-			min-height: 30px;
-			margin: 0;
-			padding: 0 10px;
-			cursor: pointer;
-			border-width: 1px;
-			border-style: solid;
-			-webkit-appearance: none;
-			border-radius: 3px;
-			white-space: nowrap;
-			box-sizing: border-box;
-			color: #fff;
-			border-color: #2271b1;
-			background: #2271b1;
-			vertical-align: top;
-			margin-right: 0.5rem;
-			font-weight: 400;
-		}
-
-		.notice-onetap #otn-link-rate-done {
-			display: inline-block;
-			text-decoration: none;
-			font-size: 13px;
-			line-height: 2.15384615;
-			min-height: 30px;
-			margin: 0;
-			padding: 0 10px;
-			cursor: pointer;
-			-webkit-appearance: none;
-			border-radius: 3px;
-			white-space: nowrap;
-			box-sizing: border-box;
-			color: #2271b1;
-			vertical-align: top;
-			margin-right: 0rem;
-			text-decoration: underline !important;
-			font-weight: 400;
-		}
-
-		.notice-onetap #otn-link-rate-negative {
-			display: inline-block;
-			text-decoration: none;
-			font-size: 13px;
-			line-height: 2.15384615;
-			min-height: 30px;
-			margin: 0;
-			padding: 0 10px;
-			cursor: pointer;
-			-webkit-appearance: none;
-			border-radius: 3px;
-			white-space: nowrap;
-			box-sizing: border-box;
-			color: #2271b1;
-			vertical-align: top;
-			margin-right: 0rem;
-			text-decoration: underline !important;
-			font-weight: 400;
-		}
-
-			.notice-onetap {
-				padding: 0 !important;
-				border: none;
-				/* font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Oxygen, Fira Sans, Droid Sans, sans-serif !important; */
-			}
-
-			.notice-onetap .box {
-				background: #0048FE;
-				border-radius: 8px;
-				padding: 25px;
-			}
-
-			.notice-onetap .notice-dismiss:focus {
-				box-shadow: none;
-				outline: 0;
-			}
-
-			.notice-onetap .notice-dismiss::before {
-				color: #FFFFFF;
-			}
-
-			.notice-onetap .box .box-text p,
-			.notice-onetap .box .box-text strong {
-				color: #FFFFFF;
-				font-size: 16px;
-				font-weight: 400;
-				line-height: 1.5rem;
-				padding: 0;
-				margin: 0;
-			}
-
-			.notice-onetap .box .box-text strong {
-				font-weight: 600;
-			}
-
-			.notice-onetap .box .box-btn {
-				margin-top: 20px;
-				display: flex;
-				flex-wrap: wrap;
-				gap: 10px;
-			}
-
-			.notice-onetap .box .box-btn button,
-			.notice-onetap .box .box-btn a.onetap-button {
-				font-size: 0.875rem;
-				line-height: 1.25rem;
-				fill: #0048FE;
-				color: #0048FE;
-				background-color: #FFFFFF;
-				border-style: solid;
-				border-width: 1px 1px 1px 1px;
-				border-color: #FFFFFF;
-				padding: 0.625rem 0.875rem 0.625rem 0.875rem;
-				border-radius: 6px;
-				font-weight: 500;
-				display: inline-block;
-				cursor: pointer;
-				text-decoration: none;
-			}
-
-			.notice-onetap .box .box-btn button.outline,
-			.notice-onetap .box .box-btn a.outline {
-				fill: #FFFFFF;
-				color: #FFFFFF;
-				background: transparent;
-			}
-		</style>
-		<?php
-	}
-
-	/**
-	 * Callback function for AJAX to dismiss admin notices and set a cookie.
-	 */
-	public function dismiss_notice_ajax_callback() {
-		// Security check: Ensure nonce is valid.
-		check_ajax_referer( 'onetap-ajax-verification', 'mynonce' );
-
-		// Set a cookie to disable admin notices for 5 days.
-		setcookie( 'onetap_disable_admin_notices', 'disable', time() + ( 5 * 24 * 60 * 60 ) );
 
 		// Terminate the AJAX request.
 		wp_send_json( array( 'success' => true ) );
@@ -1049,6 +783,12 @@ class Accessibility_Onetap_Admin {
 			return;
 		}
 
+		// The widget is not registered when the Alt Text feature is hidden, so
+		// its styles have nothing to dress.
+		if ( Accessibility_Onetap_Config::is_alt_text_feature_hidden() ) {
+			return;
+		}
+
 		$handle = 'onetap-dashboard-missing-alt-text';
 		wp_register_style( $handle, false, array(), $this->version );
 		wp_enqueue_style( $handle );
@@ -1069,6 +809,9 @@ class Accessibility_Onetap_Admin {
 			}
 			#onetap_missing_alt_text .onetap-dashboard-missing-alt__actions {
 				margin: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
 			}
 			#onetap_missing_alt_text .onetap-dashboard-missing-alt__cta {
 				text-align: center;

@@ -2034,9 +2034,6 @@ class Accessibility_Onetap_Settings_Manager {
 		}
 		$args['setting_header_after_title'] = '<div class="apop-alt-text-filter" role="group" aria-label="' . esc_attr__( 'Filter images by alt text', 'accessibility-onetap' ) . '">' . implode( '<span class="apop-alt-text-filter__sep"> | </span>', $filter_links ) . '</div>';
 
-		// Append a Beta badge next to the "Edit Alt Text" title.
-		$args['setting_title'] .= ' <span class="onetap-admin-beta-badge">' . esc_html__( 'Beta', 'accessibility-onetap' ) . '</span>';
-
 		$apop_altpilot_ai_cta   = $this->get_altpilot_cta_link_attrs();
 		$apop_altpilot_ai_extra = ( '_blank' === $apop_altpilot_ai_cta['target'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
 

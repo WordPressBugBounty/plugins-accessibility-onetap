@@ -53,6 +53,8 @@ $accessibility_status = array(
 				<?php do_settings_sections( 'options_group_onetap_accessibility_status' ); ?>
 
 				<div class="mycontainer accessibility-status-container">
+					<!-- Left side: generator box, note, statement shortcode box -->
+					<div class="left-stack">
 					<!-- Left column -->
 					<div class="left-column">
 						<!-- Show Accessibility Statement -->
@@ -270,9 +272,23 @@ $accessibility_status = array(
 							<?php esc_html_e( 'Generate Text', 'accessibility-onetap' ); ?>
 						</button>
 
-						<span class="note">
-							<?php esc_html_e( 'Please note: Generating a new statement will automatically overwrite the previous version.', 'accessibility-onetap' ); ?>
-						</span>
+					</div>
+
+					<span class="note">
+						<?php esc_html_e( 'Please note: Generating a new statement will automatically overwrite the previous version.', 'accessibility-onetap' ); ?>
+					</span>
+
+					<!-- Statement shortcode -->
+					<div class="statement-shortcode-card">
+						<div class="statement-shortcode-head">
+							<label class="label" for="onetap_statement_shortcode"><?php esc_html_e( 'Statement Shortcode', 'accessibility-onetap' ); ?></label>
+							<span class="statement-shortcode-help">
+								<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.06 6a2 2 0 0 1 3.887.667c0 1.333-2 2-2 2M8 11.333h.007M14.667 8A6.667 6.667 0 1 1 1.333 8a6.667 6.667 0 0 1 13.334 0Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/></svg>
+								<span class="statement-shortcode-tooltip" id="statement-shortcode-help-text" role="tooltip"><?php esc_html_e( 'Optional: If you have your own page for the statement, you can add this shortcode there. The statement is then shown on that page instead of in the toolbar. To do this, simply turn off the switch above.', 'accessibility-onetap' ); ?></span>
+							</span>
+						</div>
+						<input type="text" id="onetap_statement_shortcode" value="[onetap_statement]" readonly aria-describedby="statement-shortcode-help-text" />
+					</div>
 					</div>
 
 					<!-- Right column -->

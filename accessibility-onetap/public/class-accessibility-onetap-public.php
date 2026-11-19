@@ -181,6 +181,43 @@ class Accessibility_Onetap_Public {
 	}
 
 	/**
+	 * The language tag of the accessibility statement shown inside the toolbar.
+	 *
+	 * The statement is written in the language picked on the Accessibility
+	 * Statement screen, which may differ from the language the visitor shows the
+	 * toolbar in. Plugin language codes are turned into BCP 47 tags with the same
+	 * map the toolbar script uses (onetapLangTags in script.js).
+	 *
+	 * @since    2.15.0
+	 * @return   string Language tag, e.g. "de" or "pt-BR".
+	 */
+	private function get_statement_lang_tag() {
+		$language = get_option( 'onetap_select_language' );
+
+		if ( ! is_string( $language ) || '' === $language ) {
+			return get_bloginfo( 'language' );
+		}
+
+		$tags = array(
+			'se'    => 'sv',
+			'si'    => 'sl',
+			'dk'    => 'da',
+			'gr'    => 'el',
+			'cz'    => 'cs',
+			'ee'    => 'et',
+			'ie'    => 'ga',
+			'gb'    => 'en-GB',
+			'ir'    => 'fa',
+			'il'    => 'he',
+			'vn'    => 'vi',
+			'pt-br' => 'pt-BR',
+			'no'    => 'nb',
+		);
+
+		return isset( $tags[ $language ] ) ? $tags[ $language ] : $language;
+	}
+
+	/**
 	 * Determine whether the "Statement" entry is shown in the toolbar footer.
 	 *
 	 * The entry needs the feature enabled *and* a statement text: turning the
@@ -967,6 +1004,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Back',
 					'default' => 'Default',
+					'close'   => 'Close',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'How long do you want to hide the toolbar?',
@@ -1068,6 +1106,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Zurück',
 					'default' => 'Standard',
+					'close'   => 'Schließen',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Wie lange möchten Sie die Barrierefreiheits-Symbolleiste ausblenden?',
@@ -1106,7 +1145,7 @@ class Accessibility_Onetap_Public {
 						'off'   => 'AUS',
 					),
 					'aDHDFriendlyMode'   => array(
-						'title' => 'ADHD-freundlicher Modus',
+						'title' => 'ADHS-freundlicher Modus',
 						'desc'  => 'Fokussiertes Surfen ohne Ablenkungen',
 						'on'    => 'AN',
 						'off'   => 'AUS',
@@ -1169,6 +1208,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Volver',
 					'default' => 'Predeterminado',
+					'close'   => 'Cerrar',
 				),
 				'hideToolbar'            => array(
 					'title'   => '¿Cuánto tiempo desea ocultar la barra de accesibilidad?',
@@ -1270,6 +1310,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Retour',
 					'default' => 'Par défaut',
+					'close'   => 'Fermer',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Combien de temps souhaitez-vous masquer la barre d’accessibilité ?',
@@ -1371,6 +1412,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Indietro',
 					'default' => 'Predefinito',
+					'close'   => 'Chiudi',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Per quanto tempo vuoi nascondere la barra di accessibilità?',
@@ -1472,6 +1514,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Wstecz',
 					'default' => 'Domyślne',
+					'close'   => 'Zamknij',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Na jak długo chcesz ukryć pasek dostępności?',
@@ -1573,6 +1616,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Tillbaka',
 					'default' => 'Standard',
+					'close'   => 'Stäng',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Hur länge vill du dölja tillgänglighetsverktygsfältet?',
@@ -1674,6 +1718,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Takaisin',
 					'default' => 'Oletus',
+					'close'   => 'Sulje',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Kuinka kauan haluat piilottaa saavutettavuuspalkin?',
@@ -1775,6 +1820,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Voltar',
 					'default' => 'Padrão',
+					'close'   => 'Fechar',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Por quanto tempo deseja ocultar a barra de acessibilidade?',
@@ -1876,6 +1922,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Înapoi',
 					'default' => 'Implicit',
+					'close'   => 'Închide',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Cât timp doriți să ascundeți bara de accesibilitate?',
@@ -1977,6 +2024,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Nazaj',
 					'default' => 'Privzeto',
+					'close'   => 'Zapri',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Kako dolgo želite skriti orodno vrstico za dostopnost?',
@@ -2078,6 +2126,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Späť',
 					'default' => 'Predvolené',
+					'close'   => 'Zavrieť',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Ako dlho chcete skryť panel prístupnosti?',
@@ -2179,6 +2228,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Terug',
 					'default' => 'Standaard',
+					'close'   => 'Sluiten',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Hoe lang wilt u de toegankelijkheidstoolbalk verbergen?',
@@ -2280,6 +2330,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Tilbage',
 					'default' => 'Standard',
+					'close'   => 'Luk',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Hvor længe vil du skjule tilgængelighedsværktøjslinjen?',
@@ -2381,6 +2432,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Πίσω',
 					'default' => 'Προεπιλογή',
+					'close'   => 'Κλείσιμο',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Για πόσο καιρό θέλετε να αποκρύψετε τη γραμμή προσβασιμότητας;',
@@ -2482,6 +2534,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Zpět',
 					'default' => 'Výchozí',
+					'close'   => 'Zavřít',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Na jak dlouho chcete skrýt panel usnadnění?',
@@ -2583,6 +2636,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Vissza',
 					'default' => 'Alapértelmezett',
+					'close'   => 'Bezárás',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Meddig szeretné elrejteni az akadálymentesítési eszköztárat?',
@@ -2684,6 +2738,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Atgal',
 					'default' => 'Numatytasis',
+					'close'   => 'Uždaryti',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Kiek laiko norite slėpti prieinamumo įrankių juostą?',
@@ -2785,6 +2840,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Atpakaļ',
 					'default' => 'Noklusējuma',
+					'close'   => 'Aizvērt',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Cik ilgi vēlaties paslēpt piekļūstamības rīkjoslu?',
@@ -2886,6 +2942,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Tagasi',
 					'default' => 'Vaikimisi',
+					'close'   => 'Sulge',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Kui kauaks soovite juurdepääsetavuse tööriistariba peita?',
@@ -2987,6 +3044,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Natrag',
 					'default' => 'Zadano',
+					'close'   => 'Zatvori',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Koliko dugo želite sakriti traku za pristupačnost?',
@@ -3088,6 +3146,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Siar',
 					'default' => 'Réamhshocraithe',
+					'close'   => 'Dún',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Cé chomh fada is mian leat an barra inrochtaineachta a cheilt?',
@@ -3189,6 +3248,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Назад',
 					'default' => 'По подразбиране',
+					'close'   => 'Затвори',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'За колко време искате да скриете лентата за достъпност?',
@@ -3290,6 +3350,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Tilbake',
 					'default' => 'Standard',
+					'close'   => 'Lukk',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Hvor lenge vil du skjule tilgjengelighetsverktøylinjen?',
@@ -3391,6 +3452,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Geri',
 					'default' => 'Varsayılan',
+					'close'   => 'Kapat',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Erişilebilirlik araç çubuğunu ne kadar süre gizlemek istiyorsunuz?',
@@ -3492,6 +3554,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Kembali',
 					'default' => 'Bawaan',
+					'close'   => 'Tutup',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Berapa lama Anda ingin menyembunyikan toolbar aksesibilitas?',
@@ -3593,6 +3656,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Voltar',
 					'default' => 'Padrão',
+					'close'   => 'Fechar',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Por quanto tempo você deseja ocultar a barra de acessibilidade?',
@@ -3694,6 +3758,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => '戻る',
 					'default' => 'デフォルト',
+					'close'   => '閉じる',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'アクセシビリティツールバーをどのくらい非表示にしますか？',
@@ -3795,6 +3860,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => '뒤로',
 					'default' => '기본값',
+					'close'   => '닫기',
 				),
 				'hideToolbar'            => array(
 					'title'   => '접근성 도구 모음을 얼마나 숨기시겠습니까?',
@@ -3900,6 +3966,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => '返回',
 					'default' => '默认',
+					'close'   => '关闭',
 				),
 				'hideToolbar'            => array(
 					'title'   => '您想隐藏辅助工具栏多长时间？',
@@ -4005,6 +4072,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'رجوع',
 					'default' => 'افتراضي',
+					'close'   => 'إغلاق',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'كم من الوقت تريد إخفاء شريط أدوات إمكانية الوصول؟',
@@ -4110,6 +4178,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Назад',
 					'default' => 'По умолчанию',
+					'close'   => 'Закрыть',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'На сколько вы хотите скрыть панель доступности?',
@@ -4215,6 +4284,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'वापस',
 					'default' => 'डिफ़ॉल्ट',
+					'close'   => 'बंद करें',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'आप एक्सेसिबिलिटी टूलबार को कितनी देर तक छिपाना चाहते हैं?',
@@ -4320,6 +4390,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Назад',
 					'default' => 'За замовчуванням',
+					'close'   => 'Закрити',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'На скільки ви хочете приховати панель доступності?',
@@ -4425,6 +4496,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Назад',
 					'default' => 'Подразумевано',
+					'close'   => 'Zatvori',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Колико дуго желите да сакријете траку за приступачност?',
@@ -4530,6 +4602,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Back',
 					'default' => 'Default',
+					'close'   => 'Close',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'How long do you want to hide the toolbar?',
@@ -4631,6 +4704,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'بازگشت',
 					'default' => 'پیش‌فرض',
+					'close'   => 'بستن',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'چقدر می‌خواهید نوار ابزار دسترسی را مخفی کنید؟',
@@ -4732,6 +4806,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'חזרה',
 					'default' => 'ברירת מחדל',
+					'close'   => 'סגירה',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'לכמה זמן תרצה להסתיר את סרגל הכלים לנגישות?',
@@ -4833,6 +4908,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Назад',
 					'default' => 'Стандардно',
+					'close'   => 'Затвори',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Колку долго сакате да ја скриете лентата за пристапност?',
@@ -4934,6 +5010,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'กลับ',
 					'default' => 'ค่าเริ่มต้น',
+					'close'   => 'ปิด',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'คุณต้องการซ่อนแถบเครื่องมือการเข้าถึงนานแค่ไหน?',
@@ -5035,6 +5112,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Quay lại',
 					'default' => 'Mặc định',
+					'close'   => 'Đóng',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Bạn muốn ẩn thanh công cụ truy cập trong bao lâu?',
@@ -5136,6 +5214,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'ফিরে যান',
 					'default' => 'ডিফল্ট',
+					'close'   => 'বন্ধ করুন',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'আপনি কতক্ষণ টুলবার লুকিয়ে রাখতে চান?',
@@ -5237,6 +5316,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'Bumalik',
 					'default' => 'Default',
+					'close'   => 'Isara',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'Gaano katagal mo gustong itago ang toolbar?',
@@ -5338,6 +5418,7 @@ class Accessibility_Onetap_Public {
 				'global'                 => array(
 					'back'    => 'واپس',
 					'default' => 'ڈیفالٹ',
+					'close'   => 'بند کریں',
 				),
 				'hideToolbar'            => array(
 					'title'   => 'آپ ٹول بار کو کتنی دیر چھپانا چاہتے ہیں؟',
@@ -5605,7 +5686,7 @@ class Accessibility_Onetap_Public {
 			);
 			?>
 
-			<button type="button" aria-label="Toggle Accessibility Toolbar" class="onetap-toggle <?php echo esc_attr( implode( ' ', $toggle_classes ) ); ?>">				
+			<button type="button" aria-label="<?php esc_attr_e( 'Accessibility  Adjustments', 'accessibility-onetap' ); ?>" aria-expanded="false" aria-controls="onetap-toolbar-panel" class="onetap-toggle <?php echo esc_attr( implode( ' ', $toggle_classes ) ); ?>">				
 				<?php
 				// Define SVG paths for each icon type.
 				$icon_paths = array(
@@ -5641,7 +5722,7 @@ class Accessibility_Onetap_Public {
 				?>
 			</button>
 		</section>
-		<nav class="onetap-accessibility onetap-plugin-onetap" aria-label="Accessibility Options">
+		<nav id="onetap-toolbar-panel" class="onetap-accessibility onetap-plugin-onetap" aria-labelledby="onetap-toolbar-title">
 			<section class="onetap-container">
 				<div class="onetap-accessibility-settings" data-lenis-prevent="true">
 					<header class="onetap-header-top">
@@ -5910,8 +5991,8 @@ class Accessibility_Onetap_Public {
 						?>
 						
 						<!-- Languages Dropdown (only show if more than one language is enabled) -->
-						<button id="onetap-language-list" aria-controls="onetap-language-list" type="button" role="combobox" aria-expanded="false" aria-haspopup="listbox" class="onetap-languages<?php echo ( 1 === $enabled_count ) ? ' onetap-disable' : ''; ?>" aria-label="Select language">
-							<div class="onetap-icon">
+						<button id="onetap-language-button" type="button" aria-expanded="false" aria-controls="onetap-language-options" class="onetap-languages<?php echo ( 1 === $enabled_count ) ? ' onetap-disable' : ''; ?>">
+							<span class="onetap-icon">
 								<?php foreach ( $enabled_languages as $lang_code => $lang_data ) : ?>
 									<?php
 									$flag_url  = esc_url( ACCESSIBILITY_ONETAP_PLUGINS_URL . 'assets/images/' . $lang_data['flag'] );
@@ -5925,26 +6006,26 @@ class Accessibility_Onetap_Public {
 										<?php endif; ?>
 										class="<?php echo $is_active ? 'onetap-active' : ''; ?>"
 										data-language="<?php echo esc_attr( $lang_code ); ?>"
-										alt="<?php echo esc_attr( $lang_data['country'] ); ?>"
+										alt=""
 									>
 								<?php endforeach; ?>
-							</div>
-							<p class="onetap-text">
+							</span>
+							<span class="onetap-text">
 								<span>
 									<?php echo esc_html( $enabled_languages[ $active_language ]['name'] ); ?>
 								</span>
 								<img src="<?php echo esc_url( ACCESSIBILITY_ONETAP_PLUGINS_URL . 'assets/images/icon-drop-down-menu.png' ); ?>" width="10" height="10" alt="">
-							</p>
+							</span>
 						</button>
 
 						<!-- List of languages -->
-						<div class="onetap-list-of-languages" style="display: none;">
+						<div id="onetap-language-options" class="onetap-list-of-languages" style="display: none;">
 							<ul>
 								<?php foreach ( $enabled_languages as $lang_code => $lang_data ) : ?>
-									<li role="listitem" data-language="<?php echo esc_attr( $lang_code ); ?>" class="<?php echo ( $lang_code === $active_language ) ? 'onetap-active' : ''; ?>">
+									<li data-language="<?php echo esc_attr( $lang_code ); ?>" class="<?php echo ( $lang_code === $active_language ) ? 'onetap-active' : ''; ?>">
 										<button type="button">
 											<?php echo esc_html( $lang_data['name'] ); ?>
-											<img data-src="<?php echo esc_url( ACCESSIBILITY_ONETAP_PLUGINS_URL . 'assets/images/' . $lang_data['flag'] ); ?>" alt="<?php echo esc_attr( $lang_data['country'] ); ?>">
+											<img data-src="<?php echo esc_url( ACCESSIBILITY_ONETAP_PLUGINS_URL . 'assets/images/' . $lang_data['flag'] ); ?>" alt="">
 										</button>
 									</li>
 								<?php endforeach; ?>
@@ -5952,7 +6033,7 @@ class Accessibility_Onetap_Public {
 						</div>
 
 						<!-- Close -->
-						<button role="button" aria-label="Close toolbar" class="onetap-close">
+						<button type="button" aria-label="<?php esc_attr_e( 'Close', 'accessibility-onetap' ); ?>" class="onetap-close">
 							<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
 						</button>
 
@@ -5964,11 +6045,9 @@ class Accessibility_Onetap_Public {
 										<path fill="#FFFFFF" d="M331.08.55C190.9,8.53,70.26,97.88,20.83,230.33c-8.95,23.97-16.5,56.86-19.49,84.87-1.76,16.45-1.79,55.1-.07,71.18,8.8,81.9,43.7,155.21,101.34,212.85,57.73,57.73,132.07,93.03,213.44,101.34,16.84,1.72,54.16,1.69,70.59-.06,148.01-15.76,269.77-121.62,305.15-265.3,11.7-47.53,13.22-101.36,4.21-149.42-19.27-102.71-84.89-192.59-177.59-243.23C462.11,11.8,395.54-3.13,331.08.55ZM363.97,142.83c12.37,3.82,21.52,11.62,27.6,23.54,3.03,5.94,3.3,7.54,3.29,19.41-.01,12.48-.16,13.21-4.03,20.37-11.86,21.94-37.82,30.71-59.64,20.15-7.89-3.82-17.14-12.92-21.05-20.71-2.88-5.74-3.52-8.61-3.88-17.52-.53-13.01.78-18.23,6.86-27.33,11.17-16.72,31.5-23.89,50.84-17.91ZM239.63,230.98c56.8,8.19,67.86,9.37,95.7,10.22,36.3,1.11,59.67-.74,121.9-9.63,32.32-4.62,56.53-7.55,60.11-7.27,7.74.61,12.4,3.96,16.26,11.72,5.11,10.26,3.12,21.41-5.06,28.3-4.69,3.95-2.2,3.27-66.49,17.94-32.36,7.38-54.83,13.06-56.06,14.18-3.26,2.95-3.67,8.6-2.3,31.46,3.83,63.99,12.07,102.66,36.42,170.84,5.31,14.88,9.95,29.51,10.31,32.49,1.3,10.96-4.46,21.09-15.8,27.73-4.42,2.59-5.97,2.9-11.13,2.21-10.61-1.41-17.22-6.06-21.85-15.38-1.28-2.59-13.07-33.43-26.2-68.53-13.12-35.1-24.18-63.83-24.56-63.82-.39,0-11.27,28.17-24.19,62.6-12.92,34.43-24.93,65.63-26.68,69.34-8.74,18.47-36.45,20.12-45.98,2.74-5.48-9.99-4.95-13.08,9.64-56.7,22.94-68.59,30.75-106.34,34.2-165.25,1.57-26.79,1.21-28.53-6.51-31.25-2.59-.91-21.91-5.61-42.94-10.43-73.02-16.75-75.15-17.5-80.88-28.73-5.66-11.08-1.62-23.77,9.71-30.46,3.58-2.11,16.54-.93,62.4,5.68Z"/>
 									</svg>
 								</div>
-								<div class="onetap-title">
-									<span class="onetap-heading">
-										<?php esc_html_e( 'Accessibility  Adjustments', 'accessibility-onetap' ); ?>
-									</span>
-								</div>					
+								<h2 class="onetap-title" id="onetap-toolbar-title">
+										<span class="onetap-heading"><?php esc_html_e( 'Accessibility  Adjustments', 'accessibility-onetap' ); ?></span>
+									</h2>					
 								<div class="onetap-information">
 									<?php
 									// Each entry prints a separator before itself, except the first
@@ -5997,7 +6076,7 @@ class Accessibility_Onetap_Public {
 									<?php if ( $statement_is_visible ) : ?>
 										<?php $this->render_footer_separator( $onetap_footer_entry_printed ); ?>
 										<div class="onetap-statement">
-											<button role="button" aria-label="Open toolbar" class="open-accessibility-message">
+											<button type="button" class="open-accessibility-message">
 												<?php esc_html_e( 'Statement', 'accessibility-onetap' ); ?>
 											</button>
 										</div>
@@ -6006,7 +6085,7 @@ class Accessibility_Onetap_Public {
 									<!-- Hide Toolbar -->
 									<?php $this->render_footer_separator( $onetap_footer_entry_printed ); ?>
 									<div class="onetap-hide-toolbar">
-										<button role="button" aria-label="Setting toolbar" class="open-form-hide-toolbar">
+										<button type="button" class="open-form-hide-toolbar">
 											<?php esc_html_e( 'Hide Toolbar', 'accessibility-onetap' ); ?>
 										</button>
 									</div>
@@ -6018,20 +6097,21 @@ class Accessibility_Onetap_Public {
 					<!-- Accessibility status -->
 					<div class="accessibility-status-wrapper" style="display: none;">
 						<div class="accessibility-status-text">
-							<button role="button" aria-label="Close toolbar" class="close-accessibility-message">
-								<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.68 5.313c-.099.065-1.494 1.436-3.1 3.045-1.606 1.61-2.969 2.953-3.03 2.985-.061.033-.157.151-.217.268-.14.274-.143.515-.009.73.055.087 1.503 1.556 3.218 3.264 3.31 3.297 3.24 3.234 3.562 3.182a.828.828 0 0 0 .289-.132c.342-.246.487-.62.347-.898-.037-.076-1.169-1.239-2.514-2.587l-2.445-2.45h13.442l.178-.09c.25-.127.328-.281.328-.65s-.078-.523-.328-.65l-.178-.09H5.821l2.425-2.43c1.334-1.337 2.457-2.491 2.494-2.567.195-.388-.209-.989-.695-1.032-.154-.014-.215.003-.365.102" fill-rule="evenodd"></path></svg>
-								<?php esc_html_e( 'Back', 'accessibility-onetap' ); ?>
+							<button type="button" class="close-accessibility-message">
+								<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.68 5.313c-.099.065-1.494 1.436-3.1 3.045-1.606 1.61-2.969 2.953-3.03 2.985-.061.033-.157.151-.217.268-.14.274-.143.515-.009.73.055.087 1.503 1.556 3.218 3.264 3.31 3.297 3.24 3.234 3.562 3.182a.828.828 0 0 0 .289-.132c.342-.246.487-.62.347-.898-.037-.076-1.169-1.239-2.514-2.587l-2.445-2.45h13.442l.178-.09c.25-.127.328-.281.328-.65s-.078-.523-.328-.65l-.178-.09H5.821l2.425-2.43c1.334-1.337 2.457-2.491 2.494-2.567.195-.388-.209-.989-.695-1.032-.154-.014-.215.003-.365.102" fill-rule="evenodd"></path></svg><span class="onetap-back-label"><?php esc_html_e( 'Back', 'accessibility-onetap' ); ?></span>
 							</button>							
 							<?php
 							$editor_generator   = get_option( 'onetap_editor_generator' );
 							$show_accessibility = get_option( 'onetap_show_accessibility' );
 
 							if ( ! empty( $editor_generator ) && $show_accessibility ) {
-								echo wp_kses_post( $editor_generator );
+								// The statement keeps its own language: the toolbar marks
+								// itself with the visitor's toolbar language, which can differ.
+								echo '<div class="onetap-statement-text" lang="' . esc_attr( $this->get_statement_lang_tag() ) . '">' . wp_kses_post( $editor_generator ) . '</div>';
 							}
 							?>
 						</div>
-					</div>						
+					</div>
 
 					<!-- Toolbar hide duration -->
 					<div class="toolbar-hide-duration" style="display: none;">
@@ -6041,22 +6121,22 @@ class Accessibility_Onetap_Public {
 							<form>
 								<fieldset>
 									<legend><?php esc_html_e( 'Hide Toolbar Duration', 'accessibility-onetap' ); ?></legend>
-									<label class="toolbar-duration-option active" for="only-for-this-session" tabindex="0">
-										<input type="radio" id="only-for-this-session" name="hide_toolbar_duration" tabindex="-1" checked>
+									<label class="toolbar-duration-option active" for="only-for-this-session">
+										<input type="radio" id="only-for-this-session" name="hide_toolbar_duration" checked>
 										<span>
 											<?php esc_html_e( 'Only for this session', 'accessibility-onetap' ); ?>
 										</span>
 									</label>
 
-									<label class="toolbar-duration-option" for="only-for-24-hours" tabindex="0">
-										<input type="radio" id="only-for-24-hours" name="hide_toolbar_duration" tabindex="-1">
+									<label class="toolbar-duration-option" for="only-for-24-hours">
+										<input type="radio" id="only-for-24-hours" name="hide_toolbar_duration">
 										<span>
 											<?php esc_html_e( '24 hours', 'accessibility-onetap' ); ?>
 										</span>
 									</label>
 
-									<label class="toolbar-duration-option" for="only-for-a-week" tabindex="0">
-										<input type="radio" id="only-for-a-week" name="hide_toolbar_duration" tabindex="-1">
+									<label class="toolbar-duration-option" for="only-for-a-week">
+										<input type="radio" id="only-for-a-week" name="hide_toolbar_duration">
 										<span>
 											<?php esc_html_e( 'A Week', 'accessibility-onetap' ); ?>
 										</span>
@@ -6073,9 +6153,7 @@ class Accessibility_Onetap_Public {
 					<!-- Multi functional feature -->
 					<div class="onetap-features-container onetap-multi-functional-feature">
 						<div class="onetap-box-functions">
-							<div class="onetap-box-title">
-								<span><?php esc_html_e( 'Select your accessibility profile', 'accessibility-onetap' ); ?></span>
-							</div>
+							<h3 class="onetap-box-title"><span><?php esc_html_e( 'Select your accessibility profile', 'accessibility-onetap' ); ?></span></h3>
 
 							<!-- Vision Impaired Mode -->
 							<div class="onetap-functional-feature onetap-box-vision-impaired-mode">
@@ -6105,7 +6183,7 @@ class Accessibility_Onetap_Public {
 										// naming it through the visually hidden text below.
 										?>
 										<label class="switch label-mode-switch" for="onetap-box-vision-impaired-mode">
-											<input type="checkbox" name="onetap-box-vision-impaired-mode" id="onetap-box-vision-impaired-mode" value="1" role="switch" aria-checked="false">
+											<input type="checkbox" name="onetap-box-vision-impaired-mode" id="onetap-box-vision-impaired-mode" value="1" role="switch">
 											<span class="slider round"></span>
 											<span class="onetap-visually-hidden"><?php esc_html_e( 'Vision Impaired Mode', 'accessibility-onetap' ); ?></span>
 										</label>
@@ -6135,7 +6213,7 @@ class Accessibility_Onetap_Public {
 								<div class="onetap-right">
 									<div class="box-swich">
 										<label class="switch label-mode-switch" for="onetap-box-seizure-safe-profile">
-											<input type="checkbox" name="onetap-box-seizure-safe-profile" id="onetap-box-seizure-safe-profile" value="1" role="switch" aria-checked="false">
+											<input type="checkbox" name="onetap-box-seizure-safe-profile" id="onetap-box-seizure-safe-profile" value="1" role="switch">
 											<span class="slider round"></span>
 											<span class="onetap-visually-hidden"><?php esc_html_e( 'Seizure Safe Profile', 'accessibility-onetap' ); ?></span>
 										</label>
@@ -6165,7 +6243,7 @@ class Accessibility_Onetap_Public {
 								<div class="onetap-right">
 									<div class="box-swich">
 										<label class="switch label-mode-switch" for="onetap-box-adhd-friendly-mode">
-											<input type="checkbox" name="onetap-box-adhd-friendly-mode" id="onetap-box-adhd-friendly-mode" value="1" role="switch" aria-checked="false">
+											<input type="checkbox" name="onetap-box-adhd-friendly-mode" id="onetap-box-adhd-friendly-mode" value="1" role="switch">
 											<span class="slider round"></span>
 											<span class="onetap-visually-hidden"><?php esc_html_e( 'ADHD Friendly Mode', 'accessibility-onetap' ); ?></span>
 										</label>
@@ -6195,7 +6273,7 @@ class Accessibility_Onetap_Public {
 								<div class="onetap-right">
 									<div class="box-swich">
 										<label class="switch label-mode-switch" for="onetap-box-blindness-mode">
-											<input type="checkbox" name="onetap-box-blindness-mode" id="onetap-box-blindness-mode" value="1" role="switch" aria-checked="false">
+											<input type="checkbox" name="onetap-box-blindness-mode" id="onetap-box-blindness-mode" value="1" role="switch">
 											<span class="slider round"></span>
 											<span class="onetap-visually-hidden"><?php esc_html_e( 'Blindness Mode', 'accessibility-onetap' ); ?></span>
 										</label>
@@ -6225,7 +6303,7 @@ class Accessibility_Onetap_Public {
 								<div class="onetap-right">
 									<div class="box-swich">
 										<label class="switch label-mode-switch" for="onetap-box-epilepsy-safe-mode">
-											<input type="checkbox" name="onetap-box-epilepsy-safe-mode" id="onetap-box-epilepsy-safe-mode" value="1" role="switch" aria-checked="false">
+											<input type="checkbox" name="onetap-box-epilepsy-safe-mode" id="onetap-box-epilepsy-safe-mode" value="1" role="switch">
 											<span class="slider round"></span>
 											<span class="onetap-visually-hidden"><?php esc_html_e( 'Epilepsy Safe Mode', 'accessibility-onetap' ); ?></span>
 										</label>
@@ -6238,9 +6316,7 @@ class Accessibility_Onetap_Public {
 					<!-- Features Content Modules-->
 					<div class="onetap-features-container onetap-feature-content-modules">
 						<div class="onetap-features">
-							<div class="onetap-box-title">
-								<span class="onetap-title"><?php esc_html_e( 'Content Modules', 'accessibility-onetap' ); ?></span>
-							</div>
+							<h3 class="onetap-box-title"><span class="onetap-title"><?php esc_html_e( 'Content Modules', 'accessibility-onetap' ); ?></span></h3>
 						
 							<div class="onetap-box-features">
 								<div class="onetap-box-step-controls onetap-font-size">
@@ -6250,13 +6326,13 @@ class Accessibility_Onetap_Public {
 										<div class="onetap-title">
 											<span class="onetap-heading"><?php esc_html_e( 'Font Size', 'accessibility-onetap' ); ?></span>
 											<div class="box-btn">
-												<button class="onetap-btn onetap-btn-increase" aria-label="<?php esc_html_e( 'Increase Font Size', 'accessibility-onetap' ); ?>">
+												<button type="button" class="onetap-btn onetap-btn-increase" aria-label="<?php esc_html_e( 'Increase Font Size', 'accessibility-onetap' ); ?>">
 													<span style="display: none !important;" class="onetap-screen-reader-text"><?php esc_html_e( '+', 'accessibility-onetap' ); ?></span>
 													<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none"><path d="M8.5 1V15M1.5 8H15.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 												</button>
 												<p class="onetap-info"><?php esc_html_e( 'Default', 'accessibility-onetap' ); ?></p>
 
-												<button class="onetap-btn onetap-btn-decrease" aria-label="<?php esc_html_e( 'Decrease Font Size', 'accessibility-onetap' ); ?>">
+												<button type="button" class="onetap-btn onetap-btn-decrease" aria-label="<?php esc_html_e( 'Decrease Font Size', 'accessibility-onetap' ); ?>">
 													<span style="display: none !important;" class="onetap-screen-reader-text"><?php esc_html_e( '-', 'accessibility-onetap' ); ?></span>
 													<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="17" height="2" viewBox="0 0 17 2" fill="none"><path d="M1.5 1H15.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 												</button>
@@ -6271,16 +6347,16 @@ class Accessibility_Onetap_Public {
 								</div>
 
 								<!-- Feature Readable Font -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-readable-font">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-readable-font">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.34 2.281C7.073 2.553 3.439 5.66 2.499 9.84a10.086 10.086 0 0 0 0 4.32 9.76 9.76 0 0 0 7.341 7.341c1.393.313 2.93.312 4.336-.003 3.289-.739 5.985-3.188 7.068-6.422a9.928 9.928 0 0 0 .257-5.236 9.76 9.76 0 0 0-7.341-7.341 10.445 10.445 0 0 0-2.82-.218m1.621 1.521a8.318 8.318 0 0 1 5.894 3.608c.543.802 1.034 1.968 1.222 2.899.124.611.163 1.019.163 1.691 0 1.332-.263 2.465-.845 3.642a8.146 8.146 0 0 1-3.753 3.753c-1.177.582-2.31.845-3.642.845a7.867 7.867 0 0 1-3.626-.836 8.266 8.266 0 0 1-4.572-6.443c-.054-.436-.054-1.486 0-1.922.195-1.582.857-3.123 1.846-4.299.337-.4.751-.811 1.168-1.159 1.084-.904 2.682-1.585 4.168-1.775.395-.051 1.579-.053 1.977-.004M11.614 7.62c-.134.08-.2.167-.345.45-.386.755-3.301 6.957-3.319 7.063a.892.892 0 0 0 .017.279c.101.448.57.699.984.526.244-.102.348-.238.612-.802l.251-.536h4.37l.237.508c.131.279.282.561.336.625a.84.84 0 0 0 .563.265c.29 0 .616-.238.699-.51.092-.305.097-.293-1.56-3.794-2.017-4.258-1.858-3.947-2.072-4.072a.771.771 0 0 0-.773-.002m1.117 3.92c.39.826.709 1.519.709 1.54 0 .026-.516.04-1.44.04-.991 0-1.44-.013-1.44-.043 0-.057 1.413-3.037 1.44-3.037.012 0 .341.675.731 1.5" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
+									</span>
 
-									<div class="onetap-title">
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Readable Font', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>							
 
 								<div class="onetap-box-step-controls onetap-line-height">
@@ -6289,13 +6365,13 @@ class Accessibility_Onetap_Public {
 										<div class="onetap-title">
 											<span class="onetap-heading"><?php esc_html_e( 'Line Height', 'accessibility-onetap' ); ?></span>
 											<div class="box-btn">
-												<button class="onetap-btn onetap-btn-increase" aria-label="<?php esc_html_e( 'Increase Line Height', 'accessibility-onetap' ); ?>">
+												<button type="button" class="onetap-btn onetap-btn-increase" aria-label="<?php esc_html_e( 'Increase Line Height', 'accessibility-onetap' ); ?>">
 													<span style="display: none !important;" class="onetap-screen-reader-text"><?php esc_html_e( '+', 'accessibility-onetap' ); ?></span>
 													<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none"><path d="M8.5 1V15M1.5 8H15.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 												</button>
 												<p class="onetap-info"><?php esc_html_e( 'Default', 'accessibility-onetap' ); ?></p>
 
-												<button class="onetap-btn onetap-btn-decrease" aria-label="<?php esc_html_e( 'Decrease Line Height', 'accessibility-onetap' ); ?>">
+												<button type="button" class="onetap-btn onetap-btn-decrease" aria-label="<?php esc_html_e( 'Decrease Line Height', 'accessibility-onetap' ); ?>">
 													<span style="display: none !important;" class="onetap-screen-reader-text"><?php esc_html_e( '-', 'accessibility-onetap' ); ?></span>
 													<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="17" height="2" viewBox="0 0 17 2" fill="none"><path d="M1.5 1H15.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 												</button>
@@ -6310,35 +6386,35 @@ class Accessibility_Onetap_Public {
 								</div>
 
 								<!-- Feature Cursor -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-cursor">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-cursor">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.922 3.562a1.577 1.577 0 0 0-1.089.908l-.093.23v13.006l.099.145c.21.306.614.408.943.237.087-.045.788-.478 1.558-.962a76.104 76.104 0 0 1 1.404-.873l.92 1.807c.717 1.412.95 1.836 1.082 1.968.355.355.908.515 1.373.395.314-.08 2.678-1.285 2.908-1.481.333-.285.538-.893.453-1.343-.027-.143-.337-.802-.943-2.009-.497-.988-.897-1.803-.889-1.811.007-.008.738-.302 1.623-.654.886-.352 1.662-.678 1.726-.723a.826.826 0 0 0 .205-.265.673.673 0 0 0-.072-.707c-.162-.221-10.122-7.686-10.388-7.786a1.646 1.646 0 0 0-.82-.082m9.155 8.078c0 .011-.629.269-1.399.574-.816.322-1.452.597-1.525.658-.156.131-.233.313-.233.551 0 .163.129.44 1.082 2.32l1.081 2.135-1.158.58-1.159.579-1.053-2.087c-.579-1.148-1.096-2.138-1.148-2.2-.137-.164-.292-.23-.537-.23-.247 0-.237-.005-1.888 1.034l-.96.604-.01-5.549c-.006-3.052-.002-5.572.009-5.601.013-.033 1.625 1.153 4.459 3.28a524.02 524.02 0 0 1 4.439 3.352" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
+									</span>
 
-									<div class="onetap-title">
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Cursor', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>								
 
 								<!-- Feature Letter Spacing -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-letter-spacing">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-letter-spacing">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256">
 												<path d="M2.815 3.278c-.484.115-.717.726-.432 1.13.075.1.17.184.277.248.159.083.191.084 4.219.095 2.865.008 4.122-.002 4.274-.034.749-.155.777-1.244.036-1.431-.21-.052-8.155-.06-8.374-.008M17.9 3.259c-.053.016-.106.03-.16.04-.162.036-2.795 2.648-2.904 2.881a.907.907 0 0 0-.074.32c0 .18.108.446.224.548a.918.918 0 0 0 .514.192c.273 0 .424-.107 1.09-.771l.65-.648v12.358l-.65-.648c-.672-.669-.817-.772-1.099-.77-.173.001-.439.112-.539.225a.794.794 0 0 0-.116.834c.05.106.535.617 1.429 1.506 1.283 1.274 1.365 1.347 1.545 1.385a.935.935 0 0 0 .38 0c.18-.038.262-.111 1.545-1.385.894-.889 1.379-1.4 1.429-1.506a.794.794 0 0 0-.116-.834c-.1-.113-.366-.224-.539-.225-.282-.002-.427.101-1.099.77l-.65.648V5.821l.65.648c.666.664.817.771 1.09.771.16 0 .398-.089.514-.192.116-.102.224-.368.224-.548 0-.309-.099-.43-1.484-1.805-.734-.729-1.37-1.344-1.414-1.366-.091-.045-.38-.092-.44-.07M2.815 7.278c-.484.115-.717.726-.432 1.13.075.1.17.184.277.248.158.083.205.084 3.218.095C8.02 8.759 9 8.749 9.151 8.718c.751-.156.78-1.245.038-1.432-.21-.052-6.156-.06-6.374-.008m0 4c-.484.115-.717.726-.432 1.13.075.1.17.184.277.248.159.083.191.084 4.219.095 2.865.008 4.122-.002 4.274-.034.749-.155.777-1.244.036-1.431-.21-.052-8.155-.06-8.374-.008m0 4c-.484.115-.717.726-.432 1.13.075.1.17.184.277.248.158.083.205.084 3.218.095 2.142.008 3.122-.002 3.273-.033.751-.156.78-1.245.038-1.432-.21-.052-6.156-.06-6.374-.008m0 4c-.484.115-.717.726-.432 1.13.075.1.17.184.277.248.159.083.191.084 4.219.095 2.865.008 4.122-.002 4.274-.034.749-.155.777-1.244.036-1.431-.21-.052-8.155-.06-8.374-.008" transform="rotate(90 126.65 129.331) scale(10.66667)" fill-rule="evenodd" stroke-miterlimit="10" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode:normal"/>
 											</svg>
 										</span>
-									</div>
-									<div class="onetap-title">
+									</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Letter Spacing', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>									
 
 								<!-- Feature Align Text -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-align-center onetap-text-align-mode-off">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-align-center onetap-text-align-mode-off">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation onetap-text-align-icons">
 											<span class="onetap-text-align-icon onetap-text-align-icon--left" aria-hidden="true">
 												<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.72 3.805c-.262.104-.451.395-.451.695a.75.75 0 0 0 .464.697c.158.06 16.376.06 16.534 0a.75.75 0 0 0 .464-.697.75.75 0 0 0-.464-.697c-.151-.058-16.403-.055-16.547.002m0 5c-.262.104-.451.395-.451.695a.75.75 0 0 0 .464.697c.158.06 12.376.06 12.534 0a.75.75 0 0 0 .464-.697.75.75 0 0 0-.464-.697c-.151-.058-12.403-.055-12.547.002m0 5c-.262.104-.451.395-.451.695a.75.75 0 0 0 .464.697c.158.06 16.376.06 16.534 0a.75.75 0 0 0 .464-.697.75.75 0 0 0-.464-.697c-.151-.058-16.403-.055-16.547.002m0 5c-.262.104-.451.395-.451.695a.75.75 0 0 0 .464.697c.077.03 1.429.043 4.267.043s4.19-.013 4.267-.043a.75.75 0 0 0 .464-.697.75.75 0 0 0-.464-.697c-.15-.057-8.404-.055-8.547.002" fill-rule="evenodd"/></svg>
@@ -6350,22 +6426,22 @@ class Accessibility_Onetap_Public {
 												<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.72 3.805c-.262.104-.451.395-.451.695a.75.75 0 0 0 .464.697c.158.06 16.376.06 16.534 0a.75.75 0 0 0 .464-.697.75.75 0 0 0-.464-.697c-.151-.058-16.403-.055-16.547.002m4 5c-.262.104-.451.395-.451.695a.75.75 0 0 0 .464.697c.158.06 12.376.06 12.534 0a.75.75 0 0 0 .464-.697.75.75 0 0 0-.464-.697c-.151-.058-12.403-.055-12.547.002m-4 5c-.262.104-.451.395-.451.695a.75.75 0 0 0 .464.697c.158.06 16.376.06 16.534 0a.75.75 0 0 0 .464-.697.75.75 0 0 0-.464-.697c-.151-.058-16.403-.055-16.547.002m8 5c-.262.104-.451.395-.451.695a.75.75 0 0 0 .464.697c.077.03 1.429.043 4.267.043s4.19-.013 4.267-.043a.75.75 0 0 0 .464-.697.75.75 0 0 0-.464-.697c-.15-.057-8.404-.055-8.547.002" fill-rule="evenodd"/></svg>
 											</span>
 										</span>
-									</div>
-									<div class="onetap-title">
+									</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Align Text', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>		
 
 								<!-- Feature Letter Spacing -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-font-weight">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-font-weight">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.533 2.282c-2.527.207-4.649 2.073-5.15 4.529-.124.602-.142 1.271-.142 5.189s.018 4.587.142 5.189c.445 2.183 2.245 3.983 4.428 4.428.602.124 1.271.142 5.189.142s4.587-.018 5.189-.141c2.179-.445 3.984-2.25 4.429-4.429.123-.602.141-1.271.141-5.189s-.018-4.587-.141-5.189c-.292-1.427-1.211-2.78-2.438-3.589-.858-.566-1.705-.854-2.771-.942-.546-.045-8.323-.044-8.876.002m9.487 1.583c1.616.474 2.683 1.556 3.128 3.175.067.243.072.568.072 4.96s-.005 4.717-.072 4.96c-.229.832-.597 1.484-1.15 2.038-.554.553-1.206.921-2.038 1.15-.243.067-.568.072-4.96.072s-4.717-.005-4.96-.072c-.832-.229-1.484-.597-2.038-1.15a4.422 4.422 0 0 1-1.146-2.038c-.073-.286-.076-.511-.076-4.98V7.3l.09-.326a4.39 4.39 0 0 1 1.132-1.972A4.397 4.397 0 0 1 7.4 3.786c.055-.009 2.179-.013 4.72-.01 4.531.007 4.625.009 4.9.089M8.291 6.843c-.242.095-.525.353-.658.602l-.093.175v8.76l.093.175c.138.257.415.507.67.603.215.08.289.082 3.12.082 3.285 0 3.256.002 3.877-.3a2.893 2.893 0 0 0 1.074-.873c.385-.507.566-.99.612-1.627.064-.898-.234-1.658-.915-2.335l-.357-.355.099-.105c.191-.203.415-.6.526-.931.146-.436.184-1.135.087-1.602-.208-1.006-.997-1.88-2.006-2.223l-.32-.108-2.8-.01c-2.729-.008-2.805-.007-3.009.072m5.492 1.44c.31.057.576.205.801.445.712.762.466 1.961-.495 2.405-.187.086-.217.087-2.639.098L9 11.242V8.24h2.273c1.463 0 2.357.015 2.51.043m.637 4.529c.271.085.474.212.663.414.707.758.472 1.938-.474 2.387l-.269.127-2.67.012-2.67.011V12.76l2.63.001c2.005 0 2.668.012 2.79.051" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
-									<div class="onetap-title">
+									</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Font Weight', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>										
 								
 							</div>
@@ -6375,46 +6451,44 @@ class Accessibility_Onetap_Public {
 					<!-- Features Color Modules -->
 					<div class="onetap-features-container onetap-feature-color-modules">
 						<div class="onetap-features">
-							<div class="onetap-box-title">
-								<span class="onetap-title"><?php esc_html_e( 'Color Modules', 'accessibility-onetap' ); ?></span>
-							</div>
+							<h3 class="onetap-box-title"><span class="onetap-title"><?php esc_html_e( 'Color Modules', 'accessibility-onetap' ); ?></span></h3>
 
 							<div class="onetap-box-features">
 
 								<!-- Feature Light Contrast -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-light-contrast">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-light-contrast">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.66 1.276a.734.734 0 0 0-.398.413c-.097.232-.087 1.433.014 1.651.283.614 1.165.614 1.448 0 .063-.136.074-.263.074-.84s-.011-.704-.074-.84a.799.799 0 0 0-1.064-.384M4.701 4.149c-.135.035-.344.197-.447.348a.872.872 0 0 0-.094.687c.065.199.908 1.072 1.14 1.18a.847.847 0 0 0 .895-.136c.224-.206.305-.605.183-.899-.08-.195-.91-1.035-1.118-1.132a.924.924 0 0 0-.559-.048m14.039.045c-.21.102-1.039.942-1.118 1.135-.122.294-.041.693.183.899a.847.847 0 0 0 .895.136c.232-.108 1.075-.981 1.14-1.18a.838.838 0 0 0-.34-.932.838.838 0 0 0-.76-.058m-7.287 1.528a6.256 6.256 0 0 0-3.908 1.823 6.296 6.296 0 0 0 0 8.91 6.303 6.303 0 0 0 8.284.553c3.023-2.309 3.318-6.771.626-9.463-1.079-1.079-2.422-1.697-3.966-1.825-.511-.042-.503-.042-1.036.002m1.319 1.658a4.666 4.666 0 0 1 2.629 1.404 4.673 4.673 0 0 1 0 6.432c-2.251 2.371-6.145 1.779-7.612-1.156A4.765 4.765 0 0 1 7.32 12c0-2.28 1.62-4.209 3.877-4.618a5.652 5.652 0 0 1 1.575-.002M1.66 11.276c-.626.289-.608 1.196.029 1.462.232.097 1.433.087 1.651-.014.614-.283.614-1.165 0-1.448-.136-.063-.263-.074-.84-.074s-.704.011-.84.074m19 0c-.626.289-.608 1.196.029 1.462.232.097 1.433.087 1.651-.014.487-.224.614-.88.248-1.279-.191-.207-.351-.243-1.088-.243-.577 0-.704.011-.84.074M5.3 17.636c-.232.108-1.075.981-1.14 1.18-.198.612.412 1.222 1.024 1.024.199-.065 1.072-.908 1.18-1.14.139-.3.064-.714-.169-.928a.847.847 0 0 0-.895-.136m12.72 0a.796.796 0 0 0-.383 1.064c.097.208.937 1.038 1.132 1.118.223.093.433.077.675-.049a.797.797 0 0 0 .374-1c-.08-.195-.91-1.035-1.118-1.132a.843.843 0 0 0-.68-.001m-6.36 2.64a.734.734 0 0 0-.398.413c-.097.232-.087 1.433.014 1.651.224.487.88.614 1.279.248.207-.191.243-.351.243-1.088 0-.577-.011-.704-.074-.84a.799.799 0 0 0-1.064-.384" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
-									<div class="onetap-title">
+									</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Light Contrast', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>
 
 								<!-- Feature High Contrast -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-high-contrast">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-high-contrast">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.34 2.281C7.073 2.553 3.439 5.66 2.499 9.84a10.086 10.086 0 0 0 0 4.32 9.76 9.76 0 0 0 7.341 7.341c1.393.313 2.93.312 4.336-.003 3.289-.739 5.985-3.188 7.068-6.422a9.928 9.928 0 0 0 .257-5.236 9.76 9.76 0 0 0-7.341-7.341 10.445 10.445 0 0 0-2.82-.218m1.621 1.521a8.318 8.318 0 0 1 5.894 3.608c.543.802 1.034 1.968 1.222 2.899.124.611.163 1.019.163 1.691 0 1.332-.263 2.465-.845 3.642a8.146 8.146 0 0 1-3.753 3.753c-1.177.582-2.31.845-3.642.845a7.867 7.867 0 0 1-3.626-.836 8.266 8.266 0 0 1-4.572-6.443c-.054-.436-.054-1.486 0-1.922.195-1.582.857-3.123 1.846-4.299.337-.4.751-.811 1.168-1.159 1.084-.904 2.682-1.585 4.168-1.775.395-.051 1.579-.053 1.977-.004m-1.262 2.011c-.15.069-.368.313-.408.458-.017.06-.031 2.656-.031 5.769 0 6.313-.025 5.767.277 6.032.179.157.335.186.852.154 2.505-.153 4.703-1.825 5.504-4.186.261-.767.323-1.159.323-2.04s-.062-1.273-.323-2.04C17.08 7.564 14.82 5.873 12.3 5.776c-.358-.014-.511-.005-.601.037m1.751 1.668a5.68 5.68 0 0 1 1.21.578c.309.202 1.079.972 1.281 1.281 1.272 1.95 1.013 4.444-.627 6.045a4.708 4.708 0 0 1-1.391.952c-.346.152-.954.343-1.087.343-.074 0-.076-.119-.076-4.685V7.31l.17.027c.093.015.328.08.52.144" fill-rule="evenodd"/></svg>
 										</span>
-										</div>
-									<div class="onetap-title">
+										</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'High Contrast', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>
 
 								<!-- Monochrome -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-monochrome">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-monochrome">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.32 2.281a9.812 9.812 0 0 0-5.418 2.111c-.363.287-1.223 1.147-1.51 1.51-1.12 1.417-1.801 3.021-2.055 4.838-.09.647-.09 1.874.001 2.52.254 1.817.936 3.423 2.054 4.838.287.363 1.147 1.223 1.51 1.51A10.013 10.013 0 0 0 9.9 21.516c1.326.29 2.874.29 4.2 0a10.013 10.013 0 0 0 3.998-1.908c.363-.287 1.223-1.147 1.51-1.51a10.013 10.013 0 0 0 1.908-3.998c.29-1.326.29-2.874 0-4.2a10.013 10.013 0 0 0-1.908-3.998c-.287-.363-1.147-1.223-1.51-1.51a9.843 9.843 0 0 0-6.778-2.111m-.08 3.239v1.72H8.26c-1.639 0-2.98-.012-2.98-.026 0-.049.459-.598.778-.929a8.301 8.301 0 0 1 4.543-2.422c.165-.03.376-.056.469-.059l.17-.004v1.72m2.441-1.598c1.228.253 2.593.9 3.503 1.659.986.823 1.68 1.695 2.218 2.793A7.864 7.864 0 0 1 20.24 12a7.864 7.864 0 0 1-.838 3.626c-.538 1.098-1.232 1.97-2.218 2.793-1.083.904-2.829 1.644-4.173 1.769l-.251.024V3.788l.251.024c.138.013.44.062.67.11M11.24 10v1.24H3.8v-.133c0-.377.249-1.42.487-2.037l.119-.31h6.834V10m0 4v1.24H4.406l-.119-.31c-.238-.617-.487-1.66-.487-2.037v-.133h7.44V14m0 4.486v1.726l-.251-.024c-.761-.071-1.789-.38-2.615-.786-.875-.429-1.445-.833-2.167-1.537-.31-.303-.927-1.021-.927-1.079 0-.014 1.341-.026 2.98-.026h2.98v1.726" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
-									<div class="onetap-title">
+									</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Monochrome', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>									
 							</div>
 						</div>
@@ -6423,83 +6497,81 @@ class Accessibility_Onetap_Public {
 					<!-- Features Orientation Modules-->
 					<div class="onetap-features-container onetap-feature-orientation-modules">
 						<div class="onetap-features">
-							<div class="onetap-box-title">
-								<span class="onetap-title"><?php esc_html_e( 'Orientation Modules', 'accessibility-onetap' ); ?></span>
-							</div>
+							<h3 class="onetap-box-title"><span class="onetap-title"><?php esc_html_e( 'Orientation Modules', 'accessibility-onetap' ); ?></span></h3>
 
 							<div class="onetap-box-features">
 
 								<!-- Feature Reading Line -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-reading-line">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-reading-line">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.74 4.266a3.841 3.841 0 0 0-2.334 1.031c-.526.494-.95 1.287-1.093 2.045-.037.194-.053.671-.053 1.578 0 1.29.001 1.301.093 1.449.357.574 1.223.443 1.363-.207.026-.123.044-.667.044-1.356 0-1.271.021-1.425.25-1.863.165-.314.619-.768.933-.933.507-.266.065-.25 7.057-.25 6.994 0 6.554-.016 7.054.25.466.249.868.708 1.073 1.224.085.214.091.298.111 1.606.022 1.356.024 1.383.115 1.529a.74.74 0 0 0 1.368-.235c.071-.342.029-2.536-.056-2.909-.334-1.469-1.393-2.529-2.89-2.894-.251-.061-.828-.068-6.575-.073a830.09 830.09 0 0 0-6.46.008m-3.925 8.012c-.484.115-.717.726-.432 1.13.193.273.35.328.98.346.71.019.953-.03 1.156-.233.399-.399.212-1.098-.33-1.235-.201-.05-1.173-.056-1.374-.008m4.796.001a.858.858 0 0 0-.478.373c-.093.18-.087.542.012.712.043.074.156.189.25.255.167.118.182.12.741.135.74.019.978-.028 1.183-.233.41-.41.206-1.116-.357-1.237-.23-.049-1.151-.053-1.351-.005m4.615.005c-.338.08-.546.352-.546.716 0 .373.206.635.564.717.228.053 1.284.053 1.512 0 .358-.082.564-.344.564-.717s-.206-.635-.564-.717c-.215-.05-1.317-.049-1.53.001m4.781.001c-.533.126-.722.84-.326 1.236.205.205.444.252 1.179.233.535-.014.576-.021.729-.122a.699.699 0 0 0 .344-.632.7.7 0 0 0-.345-.633c-.157-.104-.182-.107-.785-.115-.343-.004-.701.011-.796.033m4.647-.007c-.645.154-.786 1.02-.22 1.353.178.104.213.11.83.123.819.018 1.046-.024 1.255-.233.399-.399.212-1.098-.33-1.235-.202-.05-1.331-.056-1.535-.008M2.815 15.277a.8.8 0 0 0-.462.354c-.089.143-.093.181-.092.949.002 1.092.093 1.531.458 2.208a3.736 3.736 0 0 0 2.623 1.899c.409.078 12.907.078 13.316 0a3.768 3.768 0 0 0 3.004-2.912c.084-.388.122-1.61.06-1.909a.74.74 0 0 0-1.369-.235c-.087.14-.094.201-.116 1.029-.021.777-.034.906-.112 1.106a2.426 2.426 0 0 1-1.071 1.224c-.5.266-.06.25-7.054.25-6.992 0-6.55.016-7.057-.25-.314-.165-.768-.619-.933-.933-.206-.394-.25-.633-.251-1.375-.001-.731-.037-.959-.179-1.146-.159-.209-.502-.325-.765-.259" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
-									<div class="onetap-title">
+									</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Reading Line', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>
 
 								<!-- Feature Reading Mask -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-reading-mask">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-reading-mask">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" data-name="Layer 3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3.699 3.816c-.149.065-.367.308-.408.455-.017.06-.031.667-.031 1.349.001 1.086.01 1.27.074 1.48A2.326 2.326 0 0 0 4.9 8.666c.229.071.554.074 7.1.074 6.546 0 6.871-.003 7.1-.074A2.326 2.326 0 0 0 20.666 7.1c.064-.21.073-.394.074-1.48 0-.682-.014-1.289-.031-1.349-.042-.152-.262-.392-.417-.457a.742.742 0 0 0-.786.139c-.243.23-.244.236-.266 1.593l-.02 1.247-.121.149a1.064 1.064 0 0 1-.259.224c-.134.071-.389.074-6.84.074s-6.706-.003-6.84-.074a1.064 1.064 0 0 1-.259-.224l-.121-.149-.02-1.247c-.022-1.357-.023-1.363-.266-1.593a.756.756 0 0 0-.795-.137m1.116 7.462c-.484.115-.717.726-.432 1.13a.939.939 0 0 0 .277.248l.16.084 7.06.011c5.04.007 7.121-.002 7.274-.034.748-.155.775-1.244.035-1.431-.211-.053-14.154-.061-14.374-.008m.365 4.003c-.852.114-1.557.722-1.831 1.579-.084.265-.089.347-.089 1.52 0 .682.014 1.289.031 1.349.042.152.262.392.417.457a.742.742 0 0 0 .786-.139c.243-.23.244-.236.266-1.593l.02-1.247.121-.149c.067-.082.183-.183.259-.224.134-.071.389-.074 6.84-.074s6.706.003 6.84.074c.076.041.192.142.259.224l.121.149.02 1.247c.022 1.357.023 1.363.266 1.593.205.194.521.25.786.139.155-.065.375-.305.417-.457.017-.06.031-.667.031-1.349-.001-1.086-.01-1.27-.074-1.48-.228-.75-.782-1.31-1.546-1.566-.21-.07-.532-.074-6.96-.079-3.707-.003-6.848.009-6.98.026" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
-									<div class="onetap-title">
+									</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Reading Mask', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>
 
 								<!-- Feature Hide Images -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-hide-images">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-hide-images">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" data-name="Layer 3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.815 2.277c-.486.121-.717.727-.432 1.131a.939.939 0 0 0 .277.248c.158.083.209.084 3.58.104l3.42.02.32.11c.538.184.878.399 1.304.826.427.426.642.766.826 1.304l.11.32.012 2.413.012 2.413-.252-.203c-.593-.481-1.196-.689-1.992-.689-.757 0-1.265.161-1.86.588-.132.095-1.112 1.046-2.179 2.114l-1.939 1.942-.441-.432c-.531-.521-.785-.715-1.181-.903a3.377 3.377 0 0 0-2.12-.243 4.121 4.121 0 0 0-1.147.502c-.106.071-.908.842-1.783 1.713l-1.59 1.583v-3.047c0-2.074-.014-3.113-.044-3.253-.141-.656-1.003-.787-1.363-.207l-.093.149v3.36c0 3.09.006 3.389.073 3.72.397 1.966 1.841 3.41 3.807 3.807.338.068.701.073 5.86.073 5.159 0 5.522-.005 5.86-.073 1.966-.397 3.41-1.841 3.807-3.807.068-.338.073-.701.073-5.86 0-5.159-.005-5.522-.073-5.86-.39-1.929-1.785-3.356-3.703-3.787-.374-.084-.467-.087-3.704-.097-1.826-.006-3.376.004-3.445.021M4.18 3.835a.61.61 0 0 0-.358.375.742.742 0 0 0 0 .581c.036.089.274.363.589.679l.528.53-.528.53c-.546.549-.652.707-.65.979.001.173.112.439.225.539a.918.918 0 0 0 .514.192c.263 0 .426-.109.97-.651L6 7.061l.53.528c.549.546.707.652.979.65.173-.001.439-.112.539-.225A.918.918 0 0 0 8.24 7.5c0-.263-.109-.426-.651-.97L7.061 6l.528-.53c.542-.544.651-.707.651-.97a.918.918 0 0 0-.192-.514c-.1-.113-.366-.224-.539-.225-.272-.002-.43.104-.979.65L6 4.939l-.53-.528c-.316-.315-.59-.553-.679-.589a.756.756 0 0 0-.611.013m14.515 8.075c.231.11.378.232.912.76l.637.628-.013 2.181-.012 2.181-.109.32c-.184.537-.399.878-.826 1.304-.534.535-1.13.846-1.787.934l-.203.028-2.11-2.13-2.11-2.13 1.913-1.914c1.052-1.053 1.979-1.96 2.06-2.016a2.49 2.49 0 0 1 .38-.2c.201-.084.285-.096.613-.087.333.01.414.027.655.141m-9.198 2.911c.108.032.279.107.38.165.179.104 1.16 1.071 3.943 3.885l1.356 1.371-4.418-.011-4.418-.011-.32-.11c-.552-.189-.877-.397-1.33-.852-.225-.227-.41-.435-.41-.464 0-.029.832-.884 1.85-1.899 1.86-1.856 1.965-1.949 2.368-2.076.225-.071.762-.07.999.002" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
-									<div class="onetap-title">
+									</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Hide Images', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>									
 
 								<!-- Feature Highlight All -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-highlight-all">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-highlight-all">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.84 2.265a1.794 1.794 0 0 0-1.514 1.23c-.056.173-.066.402-.066 1.485 0 1.412.013 1.515.243 1.9.223.372.597.673.972.78.102.03.316.066.475.081l.29.027v8.464l-.29.027c-.522.05-.833.182-1.163.496a1.996 1.996 0 0 0-.471.785c-.08.287-.08 2.633 0 2.92.154.55.624 1.034 1.179 1.214.173.056.402.066 1.485.066 1.412 0 1.515-.013 1.9-.243.372-.223.673-.597.78-.972.03-.102.066-.315.081-.475l.027-.29h8.462l.027.29c.015.159.052.373.082.475.11.377.409.75.781.972.385.23.488.243 1.9.243 1.083 0 1.312-.01 1.485-.066a1.852 1.852 0 0 0 1.179-1.214c.08-.287.08-2.633 0-2.92a1.996 1.996 0 0 0-.471-.785c-.33-.314-.641-.446-1.163-.496l-.29-.027V7.768l.29-.027c.16-.015.373-.051.475-.081.375-.107.749-.408.972-.78.23-.385.243-.488.243-1.9 0-1.083-.01-1.312-.066-1.485a1.852 1.852 0 0 0-1.214-1.179c-.287-.08-2.633-.08-2.92 0a1.996 1.996 0 0 0-.785.471c-.313.329-.448.645-.498 1.163l-.027.29H7.768l-.027-.29c-.037-.394-.109-.625-.273-.877a1.745 1.745 0 0 0-.582-.571c-.349-.217-.451-.231-1.726-.243a29.52 29.52 0 0 0-1.32.006m2.327 1.561c.067.061.073.152.073 1.167 0 .968-.008 1.11-.066 1.174-.061.067-.152.073-1.167.073-.968 0-1.11-.008-1.174-.066-.067-.061-.073-.152-.073-1.167 0-.968.008-1.11.066-1.174.061-.067.152-.073 1.167-.073.968 0 1.11.008 1.174.066m14 0c.067.061.073.152.073 1.167 0 .968-.008 1.11-.066 1.174-.061.067-.152.073-1.167.073-.968 0-1.11-.008-1.174-.066-.067-.061-.073-.152-.073-1.167 0-.968.008-1.11.066-1.174.061-.067.152-.073 1.167-.073.968 0 1.11.008 1.174.066m-3.91 2.224c.037.391.11.623.275.877.33.509.752.751 1.418.814l.29.027v8.464l-.29.027c-.394.037-.625.109-.877.273-.508.329-.753.755-.816 1.418l-.027.29H7.768l-.027-.29c-.063-.666-.305-1.088-.814-1.418-.252-.164-.483-.236-.877-.273l-.29-.027V7.768l.29-.027c.666-.063 1.088-.305 1.418-.814.164-.252.236-.483.273-.877l.027-.29h8.462l.027.29M6.167 17.826c.067.061.073.152.073 1.167 0 .968-.008 1.11-.066 1.174-.061.067-.152.073-1.167.073-.968 0-1.11-.008-1.174-.066-.067-.061-.073-.152-.073-1.167 0-.968.008-1.11.066-1.174.061-.067.152-.073 1.167-.073.968 0 1.11.008 1.174.066m14 0c.067.061.073.152.073 1.167 0 .968-.008 1.11-.066 1.174-.061.067-.152.073-1.167.073-.968 0-1.11-.008-1.174-.066-.067-.061-.073-.152-.073-1.167 0-.968.008-1.11.066-1.174.061-.067.152-.073 1.167-.073.968 0 1.11.008 1.174.066" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
+									</span>
 
-									<div class="onetap-title">
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Highlight Content', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>	
 
 								<!-- Stop Animations -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-stop-animations">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-stop-animations">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8.98 2.266c-.7.065-1.263.26-1.86.646-.242.157-3.724 3.595-4.041 3.991a4.019 4.019 0 0 0-.766 1.679c-.077.403-.077 6.433 0 6.836.111.588.401 1.224.766 1.679.317.396 3.799 3.834 4.041 3.991.469.303.962.505 1.464.6.4.075 6.432.075 6.832 0a4.107 4.107 0 0 0 1.464-.6c.242-.157 3.724-3.595 4.041-3.991a4.019 4.019 0 0 0 .766-1.679c.076-.402.077-6.433.001-6.834a3.993 3.993 0 0 0-.619-1.484c-.175-.262-3.567-3.696-3.972-4.021a4.091 4.091 0 0 0-1.562-.747c-.241-.058-.652-.067-3.335-.073a180.917 180.917 0 0 0-3.22.007m6.358 1.555c.545.142.584.175 2.625 2.216 1.58 1.581 1.924 1.944 2.026 2.143.256.496.251.418.251 3.82 0 3.402.005 3.324-.251 3.82-.102.199-.446.562-2.026 2.143-2.046 2.046-2.076 2.071-2.629 2.214-.363.093-6.313.095-6.672.002-.545-.142-.584-.175-2.625-2.216-2.041-2.041-2.074-2.08-2.216-2.625-.092-.352-.092-6.324 0-6.676.142-.545.175-.584 2.216-2.625 2.029-2.029 2.08-2.072 2.607-2.214.332-.089 6.353-.091 6.694-.002m.562 3.438a1.795 1.795 0 0 1-.16.04c-.091.02-1.119 1.024-4.212 4.113-2.25 2.249-4.13 4.149-4.177 4.224-.119.19-.117.541.005.738.176.284.484.409.833.338.186-.039.304-.152 4.301-4.145 2.349-2.347 4.138-4.164 4.175-4.242a.765.765 0 0 0-.249-.932c-.142-.098-.417-.169-.516-.134" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
-									<div class="onetap-title">
+									</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Stop Animations', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>								
 
 								<!-- Feature Highlight Links -->
-								<button type="button" role="button" aria-pressed="false" class="onetap-box-feature onetap-highlight-links">
-									<div class="onetap-icon">
+								<button type="button" aria-pressed="false" class="onetap-box-feature onetap-highlight-links">
+									<span class="onetap-icon">
 										<span class="onetap-icon-animation">
 											<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.452 6.821c-1.416.259-2.595 1.015-3.339 2.14-.581.879-.837 1.726-.839 2.779-.002.844.139 1.459.505 2.205.721 1.468 2.074 2.466 3.718 2.744.184.032.812.049 1.803.05 1.341.001 1.534-.007 1.64-.065.242-.134.42-.419.42-.674a.886.886 0 0 0-.212-.513c-.212-.227-.197-.225-1.948-.249l-1.62-.022-.38-.128c-1.121-.377-1.923-1.179-2.284-2.288a3.75 3.75 0 0 1-.099-1.721c.14-.697.451-1.267.983-1.799.427-.427.794-.659 1.331-.843.494-.168.829-.197 2.299-.197 1.289 0 1.352-.004 1.52-.085.26-.126.39-.344.39-.655 0-.311-.13-.529-.39-.655-.17-.082-.223-.085-1.693-.081-1.064.003-1.603.02-1.805.057m7.595.025c-.258.127-.387.346-.387.654 0 .311.13.529.39.655.168.081.231.085 1.52.085 1.47 0 1.805.029 2.299.197.537.184.904.416 1.331.843.532.532.843 1.102.983 1.799a3.75 3.75 0 0 1-.099 1.721c-.361 1.109-1.163 1.911-2.284 2.288l-.38.128-1.62.022c-1.751.024-1.736.022-1.948.249a.886.886 0 0 0-.212.513c0 .255.178.54.42.674.106.058.299.066 1.64.065.991-.001 1.619-.018 1.803-.05.767-.129 1.614-.484 2.202-.921a4.935 4.935 0 0 0 2.021-4.026c-.003-1.057-.258-1.902-.839-2.781-.621-.939-1.674-1.709-2.738-2.001-.657-.18-.896-.2-2.449-.2-1.433 0-1.486.003-1.653.086m-6.232 4.432c-.484.115-.717.726-.432 1.13a.939.939 0 0 0 .277.248c.159.083.191.084 4.219.095 2.865.008 4.122-.002 4.274-.034.749-.155.777-1.244.036-1.431-.21-.052-8.155-.06-8.374-.008" fill-rule="evenodd"/></svg>
 										</span>
-									</div>
-									<div class="onetap-title">
+									</span>
+									<span class="onetap-title">
 										<span class="onetap-heading"><?php esc_html_e( 'Highlight Links', 'accessibility-onetap' ); ?></span>
-									</div>
+									</span>
 								</button>								
 
 							</div>
@@ -6525,7 +6597,7 @@ class Accessibility_Onetap_Public {
 
 					<!-- Reset settings -->
 					<div class="onetap-reset-settings">
-						<button type="button" aria-label="Reset all settings">
+						<button type="button">
 							<?php esc_html_e( 'Reset Settings', 'accessibility-onetap' ); ?>
 						</button>
 					</div>
@@ -6563,6 +6635,30 @@ class Accessibility_Onetap_Public {
 	 */
 	public function register_shortcodes() {
 		add_shortcode( 'onetap_free_accessibility', array( $this, 'onetap_accessibility_shortcode' ) );
+		add_shortcode( 'onetap_statement', array( $this, 'onetap_statement_shortcode' ) );
+	}
+
+	/**
+	 * Register shortcode for the accessibility statement.
+	 *
+	 * Publishes the statement wherever [onetap_statement] is placed, which is
+	 * what site owners who would rather give it a page of its own than leave it
+	 * behind the toolbar's "Statement" entry are after. The "Show Accessibility
+	 * Statement" toggle is deliberately not consulted: it governs the toolbar
+	 * entry, and switching that off is exactly what moving the statement onto a
+	 * page means.
+	 *
+	 * @since    1.0.0
+	 * @return   string HTML output of the statement, or an empty string when none has been written.
+	 */
+	public function onetap_statement_shortcode() {
+		$statement = get_option( 'onetap_editor_generator' );
+
+		if ( empty( $statement ) ) {
+			return '';
+		}
+
+		return '<div class="onetap-statement-content">' . wp_kses_post( $statement ) . '</div>';
 	}
 
 	/**

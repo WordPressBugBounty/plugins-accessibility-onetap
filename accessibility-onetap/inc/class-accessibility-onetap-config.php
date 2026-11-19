@@ -62,6 +62,7 @@ class Accessibility_Onetap_Config {
 		'dyslexic_font'          => 'off',
 		'text_align'             => 'on',
 		'letter_spacing'         => 'on',
+		'cognitive_reading'      => 'off',
 		'font_weight'            => 'on',
 		'dark_contrast'          => 'off',
 		'light_contrast'         => 'on',

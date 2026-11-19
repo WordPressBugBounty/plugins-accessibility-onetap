@@ -6,7 +6,7 @@ msgstr ""
 "Accessibility Toolbar 2.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/accessibility-"
 "onetap\n"
-"POT-Creation-Date: 2026-08-18T14:06:02+07:00\n"
+"POT-Creation-Date: 2026-09-28T22:21:56+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -47,7 +47,7 @@ msgstr ""
 #: accessibility-onetap.php
 #: admin/class-accessibility-onetap-settings-options.php:171
 #: admin/class-accessibility-onetap-settings-options.php:172
-#: public/class-accessibility-onetap-public.php:5994
+#: public/class-accessibility-onetap-public.php:6032
 msgid "OneTap"
 msgstr "OneTap"
 
@@ -68,8 +68,9 @@ msgstr "Vă rugăm să completați toate câmpurile."
 msgid ""
 "AltPilot could not be installed. Please try again from Plugins → Add New."
 msgstr ""
+"AltPilot nu a putut fi instalat. Încercați din nou din Module → Adaugă nou."
 
-#: admin/class-accessibility-onetap-admin.php:275
+#: admin/class-accessibility-onetap-admin.php:276
 msgid ""
 "Enjoying OneTap? If it makes your work easier, we’d love to get a quick "
 "review on WordPress.org – it would mean a lot to us and helps us keep "
@@ -79,65 +80,19 @@ msgstr ""
 "eine schnelle Bewertung auf WordPress.org freuen – das bedeutet uns viel und "
 "hilft uns, das Plugin für Sie weiter zu verbessern "
 
-#: admin/class-accessibility-onetap-admin.php:280
+#: admin/class-accessibility-onetap-admin.php:281
 msgid "Don't show again"
 msgstr "Nicht mehr anzeigen"
 
-#: admin/class-accessibility-onetap-admin.php:283
+#: admin/class-accessibility-onetap-admin.php:284
 msgid "Maybe later"
 msgstr "Vielleicht später"
 
-#: admin/class-accessibility-onetap-admin.php:286
+#: admin/class-accessibility-onetap-admin.php:287
 msgid "Leave a Review"
 msgstr "Bewertung abgeben"
 
-#: admin/class-accessibility-onetap-admin.php:524
-msgid ""
-"Hey!\n"
-"\t\t\t\t\tWe’re happy that you’re using OneTap. We'd like to take this "
-"opportunity to kindly ask for a 5-star rating on WordPress."
-msgstr ""
-"Salut!\n"
-"\t\t\t\t\tNe bucurăm că folosești OneTap. Am dori să profităm de această "
-"ocazie pentru a te ruga, cu amabilitate, să ne acorzi un rating de 5 stele "
-"pe WordPress."
-
-#: admin/class-accessibility-onetap-admin.php:531
-msgid "It would mean a lot to us."
-msgstr "Ar însemna foarte mult pentru noi."
-
-#: admin/class-accessibility-onetap-admin.php:534
-#: admin/class-accessibility-onetap-admin.php:556
-msgid "Ok, you deserve it"
-msgstr "Ok, îl meritați"
-
-#: admin/class-accessibility-onetap-admin.php:535
-#: admin/class-accessibility-onetap-admin.php:559
-msgid "Already did"
-msgstr "Am făcut deja"
-
-#: admin/class-accessibility-onetap-admin.php:536
-msgid "No, it’s not  good enough"
-msgstr "Nu, nu este suficient de bun"
-
-#: admin/class-accessibility-onetap-admin.php:552
-msgid "Hey! We’re happy that you’re using OneTap!"
-msgstr "Salut! Ne bucurăm că folosești OneTap!"
-
-#: admin/class-accessibility-onetap-admin.php:553
-msgid ""
-"If OneTap helped you make your site more accessible, we’d truly appreciate a "
-"quick review – a good rating would mean a lot to us ❤️"
-msgstr ""
-"Dacă OneTap te‑a ajutat să faci site‑ul tău mai accesibil, am aprecia cu "
-"adevărat o recenzie rapidă – un rating bun ar însemna foarte mult pentru noi "
-"❤️"
-
-#: admin/class-accessibility-onetap-admin.php:562
-msgid "No, it’s not good enough"
-msgstr "Nu, nu este suficient de bun"
-
-#: admin/class-accessibility-onetap-admin.php:824
+#: admin/class-accessibility-onetap-admin.php:558
 #: admin/class-accessibility-onetap-settings-options.php:221
 #: admin/class-accessibility-onetap-settings-options.php:222
 #: admin/class-accessibility-onetap-settings-options.php:406
@@ -145,22 +100,22 @@ msgstr "Nu, nu este suficient de bun"
 msgid "Settings"
 msgstr "Setări"
 
-#: admin/class-accessibility-onetap-admin.php:990
+#: admin/class-accessibility-onetap-admin.php:724
 msgid "Missing Alt-Text"
 msgstr "Fehlender Alt-Text"
 
 #. translators: 1: number of images without alt text, 2: total number of images in the media library
-#: admin/class-accessibility-onetap-admin.php:1022
+#: admin/class-accessibility-onetap-admin.php:756
 msgid "%1$s / %2$s Images"
 msgstr "%1$s / %2$s Bilder"
 
-#: admin/class-accessibility-onetap-admin.php:1029
+#: admin/class-accessibility-onetap-admin.php:763
 msgid ""
 "Alt text improves SEO and makes your content accessible to screen readers."
 msgstr ""
 "Alt-Text verbessert SEO und macht Ihre Inhalte für Screenreader zugänglich."
 
-#: admin/class-accessibility-onetap-admin.php:1033
+#: admin/class-accessibility-onetap-admin.php:767
 msgid "Add Alt-Texts"
 msgstr "Alt-Texte hinzufügen"
 
@@ -182,7 +137,7 @@ msgstr "Salvează modificările"
 #: admin/class-accessibility-onetap-settings-manager.php:946
 #: admin/class-accessibility-onetap-settings-manager.php:1035
 #: admin/class-accessibility-onetap-settings-manager.php:1182
-#: admin/class-accessibility-onetap-settings-manager.php:2557
+#: admin/class-accessibility-onetap-settings-manager.php:2546
 msgid "This is a PRO Feature"
 msgstr "Aceasta este o funcționalitate PRO"
 
@@ -190,7 +145,7 @@ msgstr "Aceasta este o funcționalitate PRO"
 #: admin/class-accessibility-onetap-settings-manager.php:947
 #: admin/class-accessibility-onetap-settings-manager.php:1036
 #: admin/class-accessibility-onetap-settings-manager.php:1183
-#: admin/class-accessibility-onetap-settings-manager.php:2558
+#: admin/class-accessibility-onetap-settings-manager.php:2547
 msgid " to use this Feature."
 msgstr " pentru a folosi această funcționalitate."
 
@@ -198,13 +153,12 @@ msgstr " pentru a folosi această funcționalitate."
 #: admin/class-accessibility-onetap-settings-manager.php:948
 #: admin/class-accessibility-onetap-settings-manager.php:1037
 #: admin/class-accessibility-onetap-settings-manager.php:1184
-#: admin/class-accessibility-onetap-settings-manager.php:2559
+#: admin/class-accessibility-onetap-settings-manager.php:2548
 msgid "Upgrade to Pro"
 msgstr "Actualizează la Pro"
 
 #: admin/class-accessibility-onetap-settings-manager.php:683
 #: admin/class-accessibility-onetap-settings-manager.php:1067
-#: admin/class-accessibility-onetap-settings-manager.php:2046
 msgid "Beta"
 msgstr "Beta"
 
@@ -262,11 +216,11 @@ msgstr "Elimină %s"
 
 #: admin/class-accessibility-onetap-settings-manager.php:1400
 #: admin/class-accessibility-onetap-settings-manager.php:1768
-#: admin/class-accessibility-onetap-settings-manager.php:1977
+#: admin/class-accessibility-onetap-settings-manager.php:1969
 #: admin/class-accessibility-onetap-settings-options.php:599
 #: admin/class-accessibility-onetap-settings-options.php:659
-#: public/class-accessibility-onetap-public.php:6261
-#: public/class-accessibility-onetap-public.php:6300
+#: public/class-accessibility-onetap-public.php:6294
+#: public/class-accessibility-onetap-public.php:6333
 msgid "Default"
 msgstr "Implicit"
 
@@ -282,35 +236,35 @@ msgstr "Limba implicită"
 msgid "Display Options"
 msgstr "Anzeigeoptionen"
 
-#: admin/class-accessibility-onetap-settings-manager.php:1985
+#: admin/class-accessibility-onetap-settings-manager.php:1977
 msgid "Disable All"
 msgstr "Alle deaktivieren"
 
-#: admin/class-accessibility-onetap-settings-manager.php:1986
+#: admin/class-accessibility-onetap-settings-manager.php:1978
 msgid "Enable All"
 msgstr "Alle aktivieren"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2027
+#: admin/class-accessibility-onetap-settings-manager.php:2019
 msgid "All"
 msgstr "Alle"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2028
+#: admin/class-accessibility-onetap-settings-manager.php:2020
 msgid "With Alt Text"
 msgstr "Mit Alt-Text"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2029
+#: admin/class-accessibility-onetap-settings-manager.php:2021
 msgid "Without Alt Text"
 msgstr "Ohne Alt-Text"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2043
+#: admin/class-accessibility-onetap-settings-manager.php:2035
 msgid "Filter images by alt text"
 msgstr "Bilder nach Alt-Text filtern"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2058
+#: admin/class-accessibility-onetap-settings-manager.php:2047
 msgid "Thumbnail"
 msgstr "Miniatură"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2059
+#: admin/class-accessibility-onetap-settings-manager.php:2048
 #: admin/class-accessibility-onetap-settings-options.php:211
 #: admin/class-accessibility-onetap-settings-options.php:212
 #: admin/class-accessibility-onetap-settings-options.php:422
@@ -318,84 +272,84 @@ msgstr "Miniatură"
 msgid "Alt Text"
 msgstr "Text alternativ"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2060
+#: admin/class-accessibility-onetap-settings-manager.php:2049
 msgid "Uploaded"
 msgstr "Încărcat"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2061
+#: admin/class-accessibility-onetap-settings-manager.php:2050
 msgid "Actions"
 msgstr "Acțiuni"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2089
+#: admin/class-accessibility-onetap-settings-manager.php:2078
 msgid "Enter a Alt-text..."
 msgstr "Introdu un text alternativ..."
 
-#: admin/class-accessibility-onetap-settings-manager.php:2105
+#: admin/class-accessibility-onetap-settings-manager.php:2094
 msgid "Generate with AltPilot.ai"
 msgstr "Mit AltPilot.ai generieren"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2126
+#: admin/class-accessibility-onetap-settings-manager.php:2115
 msgid "No images found in Media Library."
 msgstr "Nu s‑au găsit imagini în Biblioteca media."
 
-#: admin/class-accessibility-onetap-settings-manager.php:2127
+#: admin/class-accessibility-onetap-settings-manager.php:2116
 msgid "No images match this filter."
 msgstr "Keine Bilder entsprechen diesem Filter."
 
-#: admin/class-accessibility-onetap-settings-manager.php:2129
+#: admin/class-accessibility-onetap-settings-manager.php:2118
 msgid ""
 "Upload images to your Media Library to start managing their alt text here."
 msgstr ""
 "Încarcă imagini în biblioteca media pentru a începe să gestionezi textul lor "
 "alternativ aici."
 
-#: admin/class-accessibility-onetap-settings-manager.php:2130
+#: admin/class-accessibility-onetap-settings-manager.php:2119
 msgid "Try choosing a different filter to see more of your images."
 msgstr ""
 "Încearcă să alegi un alt filtru pentru a vedea mai multe dintre imaginile "
 "tale."
 
-#: admin/class-accessibility-onetap-settings-manager.php:2158
-#: admin/class-accessibility-onetap-settings-manager.php:2163
+#: admin/class-accessibility-onetap-settings-manager.php:2147
+#: admin/class-accessibility-onetap-settings-manager.php:2152
 msgid "Previous"
 msgstr "Înapoi"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2206
-#: admin/class-accessibility-onetap-settings-manager.php:2211
+#: admin/class-accessibility-onetap-settings-manager.php:2195
+#: admin/class-accessibility-onetap-settings-manager.php:2200
 msgid "Next"
 msgstr "Înainte"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2306
-#: admin/class-accessibility-onetap-settings-manager.php:2343
+#: admin/class-accessibility-onetap-settings-manager.php:2295
+#: admin/class-accessibility-onetap-settings-manager.php:2332
 msgid "Generate with AI"
 msgstr "Generează cu IA"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2315
-#: admin/class-accessibility-onetap-settings-manager.php:2335
+#: admin/class-accessibility-onetap-settings-manager.php:2304
+#: admin/class-accessibility-onetap-settings-manager.php:2324
 msgid "Activate AltPilot"
 msgstr "Activează AltPilot"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2327
+#: admin/class-accessibility-onetap-settings-manager.php:2316
 msgid "Install AltPilot for free"
 msgstr "Instalează AltPilot gratuit"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2334
+#: admin/class-accessibility-onetap-settings-manager.php:2323
 msgid "Installing…"
 msgstr "Se instalează…"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2680
+#: admin/class-accessibility-onetap-settings-manager.php:2669
 msgid "Active"
 msgstr "Activă"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2681
+#: admin/class-accessibility-onetap-settings-manager.php:2670
 msgid "Deactivate License"
 msgstr "Dezactivează licența"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2688
+#: admin/class-accessibility-onetap-settings-manager.php:2677
 msgid "Inactive"
 msgstr "Inactivă"
 
-#: admin/class-accessibility-onetap-settings-manager.php:2689
+#: admin/class-accessibility-onetap-settings-manager.php:2678
 msgid "Activate License"
 msgstr "Activează licența"
 
@@ -414,9 +368,9 @@ msgstr "Module"
 
 #: admin/class-accessibility-onetap-settings-options.php:200
 #: admin/class-accessibility-onetap-settings-options.php:201
-#: admin/class-accessibility-onetap-settings-options.php:1447
+#: admin/class-accessibility-onetap-settings-options.php:1462
 #: admin/partials/header.php:85
-#: public/class-accessibility-onetap-public.php:6005
+#: public/class-accessibility-onetap-public.php:6043
 msgid "Statement"
 msgstr "Declarație"
 
@@ -452,7 +406,7 @@ msgstr ""
 #: admin/class-accessibility-onetap-settings-options.php:544
 #: admin/class-accessibility-onetap-settings-options.php:604
 #: admin/class-accessibility-onetap-settings-options.php:682
-#: admin/partials/accessibility-status.php:1761
+#: admin/partials/accessibility-status.php:1767
 msgid "See Documentation"
 msgstr "Vezi documentația"
 
@@ -728,7 +682,7 @@ msgstr "Niciun articol găsit"
 
 #: admin/class-accessibility-onetap-settings-options.php:1050
 #: admin/class-accessibility-onetap-settings-options.php:1051
-#: admin/class-accessibility-onetap-settings-options.php:1480
+#: admin/class-accessibility-onetap-settings-options.php:1495
 msgid "Accessibility Profiles"
 msgstr "Profiluri de accesibilitate"
 
@@ -739,59 +693,59 @@ msgstr ""
 "utilizatorilor."
 
 #: admin/class-accessibility-onetap-settings-options.php:1066
-#: admin/class-accessibility-onetap-settings-options.php:1659
-#: public/class-accessibility-onetap-public.php:6246
+#: admin/class-accessibility-onetap-settings-options.php:1674
+#: public/class-accessibility-onetap-public.php:6280
 msgid "Content Modules"
 msgstr "Module de conținut"
 
 #: admin/class-accessibility-onetap-settings-options.php:1067
-#: admin/class-accessibility-onetap-settings-options.php:1675
-#: public/class-accessibility-onetap-public.php:6255
+#: admin/class-accessibility-onetap-settings-options.php:1690
+#: public/class-accessibility-onetap-public.php:6288
 msgid "Font Size"
 msgstr "Dimensiunea pictogramei"
 
 #: admin/class-accessibility-onetap-settings-options.php:1068
-#: admin/class-accessibility-onetap-settings-options.php:1676
 #: admin/class-accessibility-onetap-settings-options.php:1691
+#: admin/class-accessibility-onetap-settings-options.php:1706
 msgid "Easily enlarge text for improved readability and accessibility for all"
 msgstr ""
 "Mărește cu ușurință textul pentru o lizibilitate îmbunătățită și "
 "accesibilitate pentru toți"
 
 #: admin/class-accessibility-onetap-settings-options.php:1081
-#: admin/class-accessibility-onetap-settings-options.php:1750
-#: public/class-accessibility-onetap-public.php:6286
+#: admin/class-accessibility-onetap-settings-options.php:1765
+#: public/class-accessibility-onetap-public.php:6319
 msgid "Readable Font"
 msgstr "Font lizibil"
 
 #: admin/class-accessibility-onetap-settings-options.php:1082
-#: admin/class-accessibility-onetap-settings-options.php:1751
+#: admin/class-accessibility-onetap-settings-options.php:1766
 msgid "Switch to a clearer, easy-to-read font for improved text accessibility"
 msgstr ""
 "Treci la un font mai clar, ușor de citit, pentru a îmbunătăți "
 "accesibilitatea textului"
 
 #: admin/class-accessibility-onetap-settings-options.php:1095
-#: admin/class-accessibility-onetap-settings-options.php:1720
-#: public/class-accessibility-onetap-public.php:6294
+#: admin/class-accessibility-onetap-settings-options.php:1735
+#: public/class-accessibility-onetap-public.php:6327
 msgid "Line Height"
 msgstr "Înălțimea liniei"
 
 #: admin/class-accessibility-onetap-settings-options.php:1096
-#: admin/class-accessibility-onetap-settings-options.php:1721
 #: admin/class-accessibility-onetap-settings-options.php:1736
+#: admin/class-accessibility-onetap-settings-options.php:1751
 msgid "Adjust line spacing for better readability and improved text clarity"
 msgstr ""
 "Ajustează spațierea liniilor pentru o lizibilitate mai bună și o claritate "
 "îmbunătățită a textului"
 
 #: admin/class-accessibility-onetap-settings-options.php:1109
-#: admin/class-accessibility-onetap-settings-options.php:1765
+#: admin/class-accessibility-onetap-settings-options.php:1780
 msgid "Big Cursor"
 msgstr "Cursor"
 
 #: admin/class-accessibility-onetap-settings-options.php:1110
-#: admin/class-accessibility-onetap-settings-options.php:1766
+#: admin/class-accessibility-onetap-settings-options.php:1781
 msgid ""
 "Enhance visibility with a larger cursor for easier navigation and control"
 msgstr ""
@@ -799,23 +753,23 @@ msgstr ""
 "mai ușoare"
 
 #: admin/class-accessibility-onetap-settings-options.php:1123
-#: admin/class-accessibility-onetap-settings-options.php:1780
+#: admin/class-accessibility-onetap-settings-options.php:1795
 msgid "Text Magnifier"
 msgstr "Lupă pentru text"
 
 #: admin/class-accessibility-onetap-settings-options.php:1124
-#: admin/class-accessibility-onetap-settings-options.php:1781
+#: admin/class-accessibility-onetap-settings-options.php:1796
 msgid "Magnify selected text for enhanced readability and accessibility"
 msgstr ""
 "Mărește textul selectat pentru o lizibilitate și accesibilitate sporite"
 
 #: admin/class-accessibility-onetap-settings-options.php:1138
-#: admin/class-accessibility-onetap-settings-options.php:1795
+#: admin/class-accessibility-onetap-settings-options.php:1810
 msgid "Dyslexic Font"
 msgstr "Font pentru dislexie"
 
 #: admin/class-accessibility-onetap-settings-options.php:1139
-#: admin/class-accessibility-onetap-settings-options.php:1796
+#: admin/class-accessibility-onetap-settings-options.php:1811
 msgid ""
 "Use a specialized font designed to enhance readability for dyslexic users"
 msgstr ""
@@ -823,227 +777,240 @@ msgstr ""
 "utilizatorii cu dislexie"
 
 #: admin/class-accessibility-onetap-settings-options.php:1153
-#: admin/class-accessibility-onetap-settings-options.php:1825
-#: public/class-accessibility-onetap-public.php:6339
+#: admin/class-accessibility-onetap-settings-options.php:1840
+#: public/class-accessibility-onetap-public.php:6372
 msgid "Letter Spacing"
 msgstr "Spațierea literelor"
 
 #: admin/class-accessibility-onetap-settings-options.php:1154
-#: admin/class-accessibility-onetap-settings-options.php:1826
+#: admin/class-accessibility-onetap-settings-options.php:1841
 msgid "Adjust letter spacing for improved readability"
 msgstr "Ajustează spațierea literelor pentru o lizibilitate îmbunătățită"
 
 #: admin/class-accessibility-onetap-settings-options.php:1167
-#: admin/class-accessibility-onetap-settings-options.php:1810
-#: public/class-accessibility-onetap-public.php:6359
+#: admin/class-accessibility-onetap-settings-options.php:1825
+#: public/class-accessibility-onetap-public.php:6392
 msgid "Align Text"
 msgstr "Aliniază textul"
 
 #: admin/class-accessibility-onetap-settings-options.php:1168
-#: admin/class-accessibility-onetap-settings-options.php:1811
+#: admin/class-accessibility-onetap-settings-options.php:1826
 msgid "Adjust text alignment for improved structure and readability"
 msgstr ""
 "Ajustează alinierea textului pentru o structură și o lizibilitate mai bune"
 
 #: admin/class-accessibility-onetap-settings-options.php:1181
-#: public/class-accessibility-onetap-public.php:6371
+#: admin/class-accessibility-onetap-settings-options.php:1855
+msgid "Cognitive Reading"
+msgstr "Citire cognitivă"
+
+#: admin/class-accessibility-onetap-settings-options.php:1182
+#: admin/class-accessibility-onetap-settings-options.php:1856
+msgid ""
+"Emphasise the opening of every word so the eye can jump from one to the next"
+msgstr ""
+"Evidențiază începutul fiecărui cuvânt, astfel încât privirea să sară de la "
+"unul la altul"
+
+#: admin/class-accessibility-onetap-settings-options.php:1196
+#: public/class-accessibility-onetap-public.php:6404
 msgid "Font Weight"
 msgstr "Înălțimea liniei"
 
-#: admin/class-accessibility-onetap-settings-options.php:1182
-#: admin/class-accessibility-onetap-settings-options.php:1841
+#: admin/class-accessibility-onetap-settings-options.php:1197
+#: admin/class-accessibility-onetap-settings-options.php:1871
 msgid "Adjust font weight for improved readability"
 msgstr "Ajustează spațierea literelor pentru o lizibilitate îmbunătățită"
 
-#: admin/class-accessibility-onetap-settings-options.php:1195
-#: admin/class-accessibility-onetap-settings-options.php:1855
-#: public/class-accessibility-onetap-public.php:6383
+#: admin/class-accessibility-onetap-settings-options.php:1210
+#: admin/class-accessibility-onetap-settings-options.php:1885
+#: public/class-accessibility-onetap-public.php:6415
 msgid "Color Modules"
 msgstr "Module de culoare"
 
-#: admin/class-accessibility-onetap-settings-options.php:1196
-#: admin/class-accessibility-onetap-settings-options.php:1856
+#: admin/class-accessibility-onetap-settings-options.php:1211
+#: admin/class-accessibility-onetap-settings-options.php:1886
 msgid "Dark Contrast"
 msgstr "Contrast"
 
-#: admin/class-accessibility-onetap-settings-options.php:1197
-#: admin/class-accessibility-onetap-settings-options.php:1857
+#: admin/class-accessibility-onetap-settings-options.php:1212
+#: admin/class-accessibility-onetap-settings-options.php:1887
 msgid "Adjust dark contrast for a more vivid or subdued visual experience"
 msgstr ""
 "Ajustează saturația culorilor pentru o experiență vizuală mai vie sau mai "
 "temperată"
 
-#: admin/class-accessibility-onetap-settings-options.php:1211
-#: admin/class-accessibility-onetap-settings-options.php:1871
-#: public/class-accessibility-onetap-public.php:6396
+#: admin/class-accessibility-onetap-settings-options.php:1226
+#: admin/class-accessibility-onetap-settings-options.php:1901
+#: public/class-accessibility-onetap-public.php:6427
 msgid "Light Contrast"
 msgstr "Contrast"
 
-#: admin/class-accessibility-onetap-settings-options.php:1212
-#: admin/class-accessibility-onetap-settings-options.php:1872
+#: admin/class-accessibility-onetap-settings-options.php:1227
+#: admin/class-accessibility-onetap-settings-options.php:1902
 msgid "Adjust light contrast for a more vivid or subdued visual experience"
 msgstr ""
 "Ajustează saturația culorilor pentru o experiență vizuală mai vie sau mai "
 "temperată"
 
-#: admin/class-accessibility-onetap-settings-options.php:1225
-#: admin/class-accessibility-onetap-settings-options.php:1886
-#: public/class-accessibility-onetap-public.php:6408
+#: admin/class-accessibility-onetap-settings-options.php:1240
+#: admin/class-accessibility-onetap-settings-options.php:1916
+#: public/class-accessibility-onetap-public.php:6439
 msgid "High Contrast"
 msgstr "Contrast"
 
-#: admin/class-accessibility-onetap-settings-options.php:1226
-#: admin/class-accessibility-onetap-settings-options.php:1887
+#: admin/class-accessibility-onetap-settings-options.php:1241
+#: admin/class-accessibility-onetap-settings-options.php:1917
 msgid "Adjust high contrast for a more vivid or subdued visual experience"
 msgstr ""
 "Ajustează saturația culorilor pentru o experiență vizuală mai vie sau mai "
 "temperată"
 
-#: admin/class-accessibility-onetap-settings-options.php:1239
-#: admin/class-accessibility-onetap-settings-options.php:1901
-#: public/class-accessibility-onetap-public.php:6420
+#: admin/class-accessibility-onetap-settings-options.php:1254
+#: admin/class-accessibility-onetap-settings-options.php:1931
+#: public/class-accessibility-onetap-public.php:6451
 msgid "Monochrome"
 msgstr "Monocrom"
 
-#: admin/class-accessibility-onetap-settings-options.php:1240
-#: admin/class-accessibility-onetap-settings-options.php:1902
+#: admin/class-accessibility-onetap-settings-options.php:1255
+#: admin/class-accessibility-onetap-settings-options.php:1932
 msgid "Adjust color monochrome for a more vivid or subdued visual experience"
 msgstr ""
 "Ajustează saturația culorilor pentru o experiență vizuală mai vie sau mai "
 "temperată"
 
-#: admin/class-accessibility-onetap-settings-options.php:1253
-#: admin/class-accessibility-onetap-settings-options.php:1916
+#: admin/class-accessibility-onetap-settings-options.php:1268
+#: admin/class-accessibility-onetap-settings-options.php:1946
 msgid "Saturation"
 msgstr "Saturație"
 
-#: admin/class-accessibility-onetap-settings-options.php:1254
-#: admin/class-accessibility-onetap-settings-options.php:1917
+#: admin/class-accessibility-onetap-settings-options.php:1269
+#: admin/class-accessibility-onetap-settings-options.php:1947
 msgid "Adjust color saturation for a more vivid or subdued visual experience"
 msgstr ""
 "Ajustează saturația culorilor pentru o experiență vizuală mai vie sau mai "
 "temperată"
 
-#: admin/class-accessibility-onetap-settings-options.php:1268
-#: admin/class-accessibility-onetap-settings-options.php:1931
-#: public/class-accessibility-onetap-public.php:6431
+#: admin/class-accessibility-onetap-settings-options.php:1283
+#: admin/class-accessibility-onetap-settings-options.php:1961
+#: public/class-accessibility-onetap-public.php:6461
 msgid "Orientation Modules"
 msgstr "Module de orientare"
 
-#: admin/class-accessibility-onetap-settings-options.php:1269
-#: admin/class-accessibility-onetap-settings-options.php:1932
-#: public/class-accessibility-onetap-public.php:6444
+#: admin/class-accessibility-onetap-settings-options.php:1284
+#: admin/class-accessibility-onetap-settings-options.php:1962
+#: public/class-accessibility-onetap-public.php:6473
 msgid "Reading Line"
 msgstr "Linie de citire"
 
-#: admin/class-accessibility-onetap-settings-options.php:1270
-#: admin/class-accessibility-onetap-settings-options.php:1933
+#: admin/class-accessibility-onetap-settings-options.php:1285
+#: admin/class-accessibility-onetap-settings-options.php:1963
 msgid "Highlight the current line to track reading progress and improve focus"
 msgstr ""
 "Evidențiază linia curentă pentru a urmări progresul lecturii și a îmbunătăți "
 "concentrarea"
 
-#: admin/class-accessibility-onetap-settings-options.php:1283
-#: admin/class-accessibility-onetap-settings-options.php:1947
-#: public/class-accessibility-onetap-public.php:6456
+#: admin/class-accessibility-onetap-settings-options.php:1298
+#: admin/class-accessibility-onetap-settings-options.php:1977
+#: public/class-accessibility-onetap-public.php:6485
 msgid "Reading Mask"
 msgstr "Mască de citire"
 
-#: admin/class-accessibility-onetap-settings-options.php:1284
-#: admin/class-accessibility-onetap-settings-options.php:1948
+#: admin/class-accessibility-onetap-settings-options.php:1299
+#: admin/class-accessibility-onetap-settings-options.php:1978
 msgid "Use a mask to focus on a specific area of text and reduce distractions"
 msgstr ""
 "Folosește o mască pentru a te concentra pe o zonă specifică a textului și "
 "pentru a reduce distragerile"
 
-#: admin/class-accessibility-onetap-settings-options.php:1297
-#: admin/class-accessibility-onetap-settings-options.php:1962
+#: admin/class-accessibility-onetap-settings-options.php:1312
+#: admin/class-accessibility-onetap-settings-options.php:1992
 msgid "Read Page"
 msgstr "Citește pagina"
 
-#: admin/class-accessibility-onetap-settings-options.php:1298
-#: admin/class-accessibility-onetap-settings-options.php:1963
+#: admin/class-accessibility-onetap-settings-options.php:1313
+#: admin/class-accessibility-onetap-settings-options.php:1993
 msgid "Automatically read aloud the page content for hands-free accessibility"
 msgstr ""
 "Redă automat conținutul paginii cu voce pentru accesibilitate fără folosirea "
 "mâinilor"
 
-#: admin/class-accessibility-onetap-settings-options.php:1312
-#: admin/class-accessibility-onetap-settings-options.php:1977
+#: admin/class-accessibility-onetap-settings-options.php:1327
+#: admin/class-accessibility-onetap-settings-options.php:2007
 msgid "Keyboard Navigation"
 msgstr "Navigare cu tastatura"
 
-#: admin/class-accessibility-onetap-settings-options.php:1313
-#: admin/class-accessibility-onetap-settings-options.php:1978
+#: admin/class-accessibility-onetap-settings-options.php:1328
+#: admin/class-accessibility-onetap-settings-options.php:2008
 msgid "Navigate the site using only the keyboard"
 msgstr "Navighează pe site folosind doar tastatura"
 
-#: admin/class-accessibility-onetap-settings-options.php:1327
-#: admin/class-accessibility-onetap-settings-options.php:1992
-#: public/class-accessibility-onetap-public.php:6468
+#: admin/class-accessibility-onetap-settings-options.php:1342
+#: admin/class-accessibility-onetap-settings-options.php:2022
+#: public/class-accessibility-onetap-public.php:6497
 msgid "Hide Images"
 msgstr "Ascunde imaginile"
 
-#: admin/class-accessibility-onetap-settings-options.php:1328
-#: admin/class-accessibility-onetap-settings-options.php:1993
+#: admin/class-accessibility-onetap-settings-options.php:1343
+#: admin/class-accessibility-onetap-settings-options.php:2023
 msgid ""
 "Remove distracting images for a cleaner, more focused browsing experience"
 msgstr ""
 "Elimină imaginile care distrag atenția pentru o experiență de navigare mai "
 "curată și mai concentrată"
 
-#: admin/class-accessibility-onetap-settings-options.php:1341
-#: admin/class-accessibility-onetap-settings-options.php:2007
+#: admin/class-accessibility-onetap-settings-options.php:1356
+#: admin/class-accessibility-onetap-settings-options.php:2037
 msgid "Mute Sounds"
 msgstr "Oprește sunetele"
 
-#: admin/class-accessibility-onetap-settings-options.php:1342
-#: admin/class-accessibility-onetap-settings-options.php:2008
+#: admin/class-accessibility-onetap-settings-options.php:1357
+#: admin/class-accessibility-onetap-settings-options.php:2038
 msgid "Easily mute website sounds for a distraction-free browsing experience"
 msgstr ""
 "Oprește cu ușurință sunetele site‑ului pentru o experiență de navigare fără "
 "distrageri"
 
-#: admin/class-accessibility-onetap-settings-options.php:1356
-#: admin/class-accessibility-onetap-settings-options.php:2022
+#: admin/class-accessibility-onetap-settings-options.php:1371
+#: admin/class-accessibility-onetap-settings-options.php:2052
 msgid "Highlight Titles"
 msgstr "Evidențiază titlurile"
 
-#: admin/class-accessibility-onetap-settings-options.php:1357
-#: admin/class-accessibility-onetap-settings-options.php:2023
+#: admin/class-accessibility-onetap-settings-options.php:1372
+#: admin/class-accessibility-onetap-settings-options.php:2053
 msgid "Highlight titles for better recognition"
 msgstr "Evidențiază titlurile pentru o recunoaștere mai bună"
 
-#: admin/class-accessibility-onetap-settings-options.php:1371
-#: admin/class-accessibility-onetap-settings-options.php:2037
-#: public/class-accessibility-onetap-public.php:6481
+#: admin/class-accessibility-onetap-settings-options.php:1386
+#: admin/class-accessibility-onetap-settings-options.php:2067
+#: public/class-accessibility-onetap-public.php:6510
 msgid "Highlight Content"
 msgstr "Evidențiază titlurile"
 
-#: admin/class-accessibility-onetap-settings-options.php:1372
-#: admin/class-accessibility-onetap-settings-options.php:2038
+#: admin/class-accessibility-onetap-settings-options.php:1387
+#: admin/class-accessibility-onetap-settings-options.php:2068
 msgid "Highlight elements when hovered over"
 msgstr "Evidențiază elementele atunci când treci cursorul peste ele"
 
-#: admin/class-accessibility-onetap-settings-options.php:1385
-#: admin/class-accessibility-onetap-settings-options.php:2052
-#: public/class-accessibility-onetap-public.php:6493
+#: admin/class-accessibility-onetap-settings-options.php:1400
+#: admin/class-accessibility-onetap-settings-options.php:2082
+#: public/class-accessibility-onetap-public.php:6522
 msgid "Stop Animations"
 msgstr "Oprește animațiile"
 
-#: admin/class-accessibility-onetap-settings-options.php:1386
-#: admin/class-accessibility-onetap-settings-options.php:2053
+#: admin/class-accessibility-onetap-settings-options.php:1401
+#: admin/class-accessibility-onetap-settings-options.php:2083
 msgid "Disable animations to reduce distractions"
 msgstr "Dezactivează animațiile pentru a reduce distragerile"
 
-#: admin/class-accessibility-onetap-settings-options.php:1399
-#: admin/class-accessibility-onetap-settings-options.php:1705
-#: public/class-accessibility-onetap-public.php:6505
+#: admin/class-accessibility-onetap-settings-options.php:1414
+#: admin/class-accessibility-onetap-settings-options.php:1720
+#: public/class-accessibility-onetap-public.php:6534
 msgid "Highlight Links"
 msgstr "Evidențiază linkurile"
 
-#: admin/class-accessibility-onetap-settings-options.php:1400
-#: admin/class-accessibility-onetap-settings-options.php:1706
+#: admin/class-accessibility-onetap-settings-options.php:1415
+#: admin/class-accessibility-onetap-settings-options.php:1721
 msgid ""
 "Easily identify clickable links with visual enhancements for better "
 "navigation"
@@ -1051,112 +1018,112 @@ msgstr ""
 "Identifică cu ușurință linkurile pe care se poate face clic, cu îmbunătățiri "
 "vizuale pentru o navigare mai bună"
 
-#: admin/class-accessibility-onetap-settings-options.php:1413
-#: admin/class-accessibility-onetap-settings-options.php:1414
-#: admin/class-accessibility-onetap-settings-options.php:1660
-#: public/class-accessibility-onetap-public.php:6518
+#: admin/class-accessibility-onetap-settings-options.php:1428
+#: admin/class-accessibility-onetap-settings-options.php:1429
+#: admin/class-accessibility-onetap-settings-options.php:1675
+#: public/class-accessibility-onetap-public.php:6547
 msgid "Skip To Content"
 msgstr "Zum Inhalt springen"
 
-#: admin/class-accessibility-onetap-settings-options.php:1415
-#: admin/class-accessibility-onetap-settings-options.php:1661
+#: admin/class-accessibility-onetap-settings-options.php:1430
+#: admin/class-accessibility-onetap-settings-options.php:1676
 msgid "Let visitors jump to main content, navigation, or footer landmarks."
 msgstr ""
 "Ermöglicht Besuchern, zu Hauptinhalt, Navigation oder Footer-Sprungmarken zu "
 "springen."
 
-#: admin/class-accessibility-onetap-settings-options.php:1431
-#: admin/class-accessibility-onetap-settings-options.php:1433
+#: admin/class-accessibility-onetap-settings-options.php:1446
+#: admin/class-accessibility-onetap-settings-options.php:1448
 msgid "Current language"
 msgstr "Aktuelle Sprache"
 
-#: admin/class-accessibility-onetap-settings-options.php:1449
+#: admin/class-accessibility-onetap-settings-options.php:1464
 msgid "Information"
 msgstr "Informație"
 
-#: admin/class-accessibility-onetap-settings-options.php:1463
-#: public/class-accessibility-onetap-public.php:6014
-#: public/class-accessibility-onetap-public.php:6071
+#: admin/class-accessibility-onetap-settings-options.php:1478
+#: public/class-accessibility-onetap-public.php:6052
+#: public/class-accessibility-onetap-public.php:6108
 msgid "Hide Toolbar"
 msgstr "Ascunde bara de instrumente"
 
-#: admin/class-accessibility-onetap-settings-options.php:1478
+#: admin/class-accessibility-onetap-settings-options.php:1493
 msgid "Accessibility Adjustments"
 msgstr "Ajustări de accesibilitate"
 
-#: admin/class-accessibility-onetap-settings-options.php:1494
-#: public/class-accessibility-onetap-public.php:6081
+#: admin/class-accessibility-onetap-settings-options.php:1509
+#: public/class-accessibility-onetap-public.php:6117
 msgid "Select your accessibility profile"
 msgstr "Profiluri de accesibilitate"
 
-#: admin/class-accessibility-onetap-settings-options.php:1509
-#: public/class-accessibility-onetap-public.php:6093
-#: public/class-accessibility-onetap-public.php:6114
+#: admin/class-accessibility-onetap-settings-options.php:1524
+#: public/class-accessibility-onetap-public.php:6128
+#: public/class-accessibility-onetap-public.php:6149
 msgid "Vision Impaired Mode"
 msgstr "Modul Deficiență Vizuală"
 
-#: admin/class-accessibility-onetap-settings-options.php:1524
-#: public/class-accessibility-onetap-public.php:6098
+#: admin/class-accessibility-onetap-settings-options.php:1539
+#: public/class-accessibility-onetap-public.php:6133
 msgid "Enhances website's visuals"
 msgstr "Îmbunătățește elementele vizuale ale site-ului"
 
-#: admin/class-accessibility-onetap-settings-options.php:1539
-#: public/class-accessibility-onetap-public.php:6129
-#: public/class-accessibility-onetap-public.php:6144
+#: admin/class-accessibility-onetap-settings-options.php:1554
+#: public/class-accessibility-onetap-public.php:6164
+#: public/class-accessibility-onetap-public.php:6179
 msgid "Seizure Safe Profile"
 msgstr "Profil Sigur pentru Convulsii"
 
-#: admin/class-accessibility-onetap-settings-options.php:1554
-#: public/class-accessibility-onetap-public.php:6134
+#: admin/class-accessibility-onetap-settings-options.php:1569
+#: public/class-accessibility-onetap-public.php:6169
 msgid "Clear flashes & reduces color"
 msgstr "Elimină fulgerele și reduce culorile"
 
-#: admin/class-accessibility-onetap-settings-options.php:1569
-#: public/class-accessibility-onetap-public.php:6159
-#: public/class-accessibility-onetap-public.php:6174
+#: admin/class-accessibility-onetap-settings-options.php:1584
+#: public/class-accessibility-onetap-public.php:6194
+#: public/class-accessibility-onetap-public.php:6209
 msgid "ADHD Friendly Mode"
 msgstr "Modul Prietenos pentru ADHD"
 
-#: admin/class-accessibility-onetap-settings-options.php:1584
-#: public/class-accessibility-onetap-public.php:6164
+#: admin/class-accessibility-onetap-settings-options.php:1599
+#: public/class-accessibility-onetap-public.php:6199
 msgid "Focused browsing, distraction-free"
 msgstr "Navigare concentrată, fără distrageri"
 
-#: admin/class-accessibility-onetap-settings-options.php:1599
-#: public/class-accessibility-onetap-public.php:6189
-#: public/class-accessibility-onetap-public.php:6204
+#: admin/class-accessibility-onetap-settings-options.php:1614
+#: public/class-accessibility-onetap-public.php:6224
+#: public/class-accessibility-onetap-public.php:6239
 msgid "Blindness Mode"
 msgstr "Modul Orbire"
 
-#: admin/class-accessibility-onetap-settings-options.php:1614
-#: public/class-accessibility-onetap-public.php:6194
+#: admin/class-accessibility-onetap-settings-options.php:1629
+#: public/class-accessibility-onetap-public.php:6229
 msgid "Reduces distractions, improves focus"
 msgstr "Reduce distragerile, îmbunătățește concentrarea"
 
-#: admin/class-accessibility-onetap-settings-options.php:1629
-#: public/class-accessibility-onetap-public.php:6219
-#: public/class-accessibility-onetap-public.php:6234
+#: admin/class-accessibility-onetap-settings-options.php:1644
+#: public/class-accessibility-onetap-public.php:6254
+#: public/class-accessibility-onetap-public.php:6269
 msgid "Epilepsy Safe Mode"
 msgstr "Modul Sigur pentru Epilepsie"
 
-#: admin/class-accessibility-onetap-settings-options.php:1644
-#: public/class-accessibility-onetap-public.php:6224
+#: admin/class-accessibility-onetap-settings-options.php:1659
+#: public/class-accessibility-onetap-public.php:6259
 msgid "Dims colors and stops blinking"
 msgstr "Întunecă culorile și oprește clipirea"
 
-#: admin/class-accessibility-onetap-settings-options.php:1690
+#: admin/class-accessibility-onetap-settings-options.php:1705
 msgid "Font Size (Default)"
 msgstr "Dimensiunea Fontului (Implicită)"
 
-#: admin/class-accessibility-onetap-settings-options.php:1735
+#: admin/class-accessibility-onetap-settings-options.php:1750
 msgid "Line Height (Default)"
 msgstr "Înălțimea liniei"
 
-#: admin/class-accessibility-onetap-settings-options.php:1840
+#: admin/class-accessibility-onetap-settings-options.php:1870
 msgid "Font weight"
 msgstr "Înălțimea liniei"
 
-#: admin/class-accessibility-onetap-settings-options.php:2069
+#: admin/class-accessibility-onetap-settings-options.php:2099
 msgid "Edit Alt Text"
 msgstr "Editează textul alternativ"
 
@@ -1164,39 +1131,43 @@ msgstr "Editează textul alternativ"
 msgid "Show Accessibility Statement"
 msgstr "Afișează declarația de accesibilitate"
 
-#: admin/partials/accessibility-status.php:78
+#: admin/partials/accessibility-status.php:75
+msgid "Statement Shortcode"
+msgstr "Scurtcod pentru declarație"
+
+#: admin/partials/accessibility-status.php:84
 msgid "Select Language"
 msgstr "Selectează limba"
 
-#: admin/partials/accessibility-status.php:230
+#: admin/partials/accessibility-status.php:236
 msgid "Company Name"
 msgstr "Numele companiei"
 
-#: admin/partials/accessibility-status.php:231
+#: admin/partials/accessibility-status.php:237
 msgid "Company Inc."
 msgstr "Company Inc."
 
-#: admin/partials/accessibility-status.php:236
+#: admin/partials/accessibility-status.php:242
 msgid "Business E-mail"
 msgstr "E‑mail de afaceri"
 
-#: admin/partials/accessibility-status.php:237
+#: admin/partials/accessibility-status.php:243
 msgid "info@company.com"
 msgstr "info@company.com"
 
-#: admin/partials/accessibility-status.php:242
+#: admin/partials/accessibility-status.php:248
 msgid "Website"
 msgstr "Website"
 
-#: admin/partials/accessibility-status.php:244
+#: admin/partials/accessibility-status.php:250
 msgid "https://"
 msgstr "https://"
 
-#: admin/partials/accessibility-status.php:246
+#: admin/partials/accessibility-status.php:252
 msgid "www.company.com"
 msgstr "www.company.com"
 
-#: admin/partials/accessibility-status.php:254
+#: admin/partials/accessibility-status.php:260
 msgid ""
 "I confirm that the generated accessibility status is based on my own "
 "assessment. The provider of this generator assumes no liability for its "
@@ -1206,11 +1177,11 @@ msgstr ""
 "evaluare. Furnizorul acestui generator nu își asumă nicio răspundere pentru "
 "acuratețea sau conformitatea sa."
 
-#: admin/partials/accessibility-status.php:270
+#: admin/partials/accessibility-status.php:276
 msgid "Generate Text"
 msgstr "Generează text"
 
-#: admin/partials/accessibility-status.php:274
+#: admin/partials/accessibility-status.php:280
 msgid ""
 "Please note: Generating a new statement will automatically overwrite the "
 "previous version."
@@ -1218,11 +1189,11 @@ msgstr ""
 "Atenție: Generarea unei noi declarații va suprascrie automat versiunea "
 "anterioară."
 
-#: admin/partials/accessibility-status.php:1757
+#: admin/partials/accessibility-status.php:1763
 msgid "Generate Accessibility Status"
 msgstr "Generează starea de accesibilitate"
 
-#: admin/partials/accessibility-status.php:1760
+#: admin/partials/accessibility-status.php:1766
 msgid ""
 "You can edit or insert a Statement as needed. Click \"Save settings\" to "
 "save your changes."
@@ -1290,267 +1261,308 @@ msgstr "Sprache ändern"
 msgid "Live Preview"
 msgstr "Previzualizare live"
 
-#: public/class-accessibility-onetap-public.php:5663
-msgid "United States"
-msgstr "Statele Unite"
-
-#: public/class-accessibility-onetap-public.php:5668
-msgid "Germany"
-msgstr "Germania"
-
-#: public/class-accessibility-onetap-public.php:5673
-msgid "Spain"
-msgstr "Spania"
-
-#: public/class-accessibility-onetap-public.php:5678
-msgid "France"
-msgstr "Franța"
-
-#: public/class-accessibility-onetap-public.php:5683
-msgid "Italy"
-msgstr "Italia"
-
-#: public/class-accessibility-onetap-public.php:5688
-msgid "Poland"
-msgstr "Polonia"
-
-#: public/class-accessibility-onetap-public.php:5693
-msgid "Sweden"
-msgstr "Suedia"
-
-#: public/class-accessibility-onetap-public.php:5698
-msgid "Finland"
-msgstr "Finlanda"
-
-#: public/class-accessibility-onetap-public.php:5703
-msgid "Portugal"
-msgstr "Portugalia"
-
-#: public/class-accessibility-onetap-public.php:5708
-msgid "Romania"
-msgstr "România"
-
-#: public/class-accessibility-onetap-public.php:5713
-msgid "Slovenia"
-msgstr "Slovenia"
-
-#: public/class-accessibility-onetap-public.php:5718
-msgid "Slovakia"
-msgstr "Slovacia"
-
-#: public/class-accessibility-onetap-public.php:5723
-msgid "Netherlands"
-msgstr "Țările de Jos"
-
-#: public/class-accessibility-onetap-public.php:5728
-msgid "Denmark"
-msgstr "Danemarca"
-
-#: public/class-accessibility-onetap-public.php:5733
-msgid "Greece"
-msgstr "Grecia"
-
-#: public/class-accessibility-onetap-public.php:5738
-msgid "Czechia"
-msgstr "Cehia"
-
-#: public/class-accessibility-onetap-public.php:5743
-msgid "Hungary"
-msgstr "Ungaria"
-
-#: public/class-accessibility-onetap-public.php:5748
-msgid "Lithuania"
-msgstr "Lituania"
-
-#: public/class-accessibility-onetap-public.php:5753
-msgid "Latvia"
-msgstr "Letonia"
-
-#: public/class-accessibility-onetap-public.php:5758
-msgid "Estonia"
-msgstr "Estonia"
-
-#: public/class-accessibility-onetap-public.php:5763
-msgid "Croatia"
-msgstr "Croația"
-
-#: public/class-accessibility-onetap-public.php:5768
-msgid "Ireland"
-msgstr "Irlanda"
-
-#: public/class-accessibility-onetap-public.php:5773
-msgid "Bulgaria"
-msgstr "Bulgaria"
-
-#: public/class-accessibility-onetap-public.php:5778
-msgid "Norway"
-msgstr "Norvegia"
-
-#: public/class-accessibility-onetap-public.php:5783
-msgid "Türkiye"
-msgstr "Turcia"
-
-#: public/class-accessibility-onetap-public.php:5788
-msgid "Indonesia"
-msgstr "Indonezia"
-
-#: public/class-accessibility-onetap-public.php:5793
-msgid "Brazil"
-msgstr "Brazilia"
-
-#: public/class-accessibility-onetap-public.php:5798
-msgid "Japan"
-msgstr "Japonia"
-
-#: public/class-accessibility-onetap-public.php:5803
-msgid "South Korea"
-msgstr "Coreea de Sud"
-
-#: public/class-accessibility-onetap-public.php:5808
-msgid "China"
-msgstr "China"
-
-#: public/class-accessibility-onetap-public.php:5813
-msgid "United Arab Emirates"
-msgstr "Emiratele Arabe Unite"
-
-#: public/class-accessibility-onetap-public.php:5818
-msgid "Russia"
-msgstr "Rusia"
-
-#: public/class-accessibility-onetap-public.php:5823
-msgid "India"
-msgstr "India"
-
-#: public/class-accessibility-onetap-public.php:5828
-msgid "Ukraine"
-msgstr "Ucraina"
-
-#: public/class-accessibility-onetap-public.php:5833
-msgid "Serbia"
-msgstr "Serbia"
-
-#: public/class-accessibility-onetap-public.php:5838
-msgid "United Kingdom"
-msgstr "Regatul Unit"
-
-#: public/class-accessibility-onetap-public.php:5843
-msgid "Iran"
-msgstr "Iran"
-
-#: public/class-accessibility-onetap-public.php:5848
-msgid "Israel"
-msgstr "Israel"
-
-#: public/class-accessibility-onetap-public.php:5853
-msgid "North Macedonia"
-msgstr "Macedonia de Nord"
-
-#: public/class-accessibility-onetap-public.php:5858
-msgid "Thailand"
-msgstr "Thailanda"
-
-#: public/class-accessibility-onetap-public.php:5863
-msgid "Vietnam"
-msgstr "Vietnam"
-
-#: public/class-accessibility-onetap-public.php:5868
-msgid "Bangladesh"
-msgstr "Bangladesh"
-
-#: public/class-accessibility-onetap-public.php:5873
-msgid "Philippines"
-msgstr "Filipine"
-
-#: public/class-accessibility-onetap-public.php:5878
-msgid "Pakistan"
-msgstr "Pakistan"
-
-#: public/class-accessibility-onetap-public.php:5973
+#: public/class-accessibility-onetap-public.php:5652
+#: public/class-accessibility-onetap-public.php:6012
 msgid "Accessibility  Adjustments"
 msgstr "Ajustări de accesibilitate"
 
-#: public/class-accessibility-onetap-public.php:5991
+#: public/class-accessibility-onetap-public.php:5704
+msgid "United States"
+msgstr "Statele Unite"
+
+#: public/class-accessibility-onetap-public.php:5709
+msgid "Germany"
+msgstr "Germania"
+
+#: public/class-accessibility-onetap-public.php:5714
+msgid "Spain"
+msgstr "Spania"
+
+#: public/class-accessibility-onetap-public.php:5719
+msgid "France"
+msgstr "Franța"
+
+#: public/class-accessibility-onetap-public.php:5724
+msgid "Italy"
+msgstr "Italia"
+
+#: public/class-accessibility-onetap-public.php:5729
+msgid "Poland"
+msgstr "Polonia"
+
+#: public/class-accessibility-onetap-public.php:5734
+msgid "Sweden"
+msgstr "Suedia"
+
+#: public/class-accessibility-onetap-public.php:5739
+msgid "Finland"
+msgstr "Finlanda"
+
+#: public/class-accessibility-onetap-public.php:5744
+msgid "Portugal"
+msgstr "Portugalia"
+
+#: public/class-accessibility-onetap-public.php:5749
+msgid "Romania"
+msgstr "România"
+
+#: public/class-accessibility-onetap-public.php:5754
+msgid "Slovenia"
+msgstr "Slovenia"
+
+#: public/class-accessibility-onetap-public.php:5759
+msgid "Slovakia"
+msgstr "Slovacia"
+
+#: public/class-accessibility-onetap-public.php:5764
+msgid "Netherlands"
+msgstr "Țările de Jos"
+
+#: public/class-accessibility-onetap-public.php:5769
+msgid "Denmark"
+msgstr "Danemarca"
+
+#: public/class-accessibility-onetap-public.php:5774
+msgid "Greece"
+msgstr "Grecia"
+
+#: public/class-accessibility-onetap-public.php:5779
+msgid "Czechia"
+msgstr "Cehia"
+
+#: public/class-accessibility-onetap-public.php:5784
+msgid "Hungary"
+msgstr "Ungaria"
+
+#: public/class-accessibility-onetap-public.php:5789
+msgid "Lithuania"
+msgstr "Lituania"
+
+#: public/class-accessibility-onetap-public.php:5794
+msgid "Latvia"
+msgstr "Letonia"
+
+#: public/class-accessibility-onetap-public.php:5799
+msgid "Estonia"
+msgstr "Estonia"
+
+#: public/class-accessibility-onetap-public.php:5804
+msgid "Croatia"
+msgstr "Croația"
+
+#: public/class-accessibility-onetap-public.php:5809
+msgid "Ireland"
+msgstr "Irlanda"
+
+#: public/class-accessibility-onetap-public.php:5814
+msgid "Bulgaria"
+msgstr "Bulgaria"
+
+#: public/class-accessibility-onetap-public.php:5819
+msgid "Norway"
+msgstr "Norvegia"
+
+#: public/class-accessibility-onetap-public.php:5824
+msgid "Türkiye"
+msgstr "Turcia"
+
+#: public/class-accessibility-onetap-public.php:5829
+msgid "Indonesia"
+msgstr "Indonezia"
+
+#: public/class-accessibility-onetap-public.php:5834
+msgid "Brazil"
+msgstr "Brazilia"
+
+#: public/class-accessibility-onetap-public.php:5839
+msgid "Japan"
+msgstr "Japonia"
+
+#: public/class-accessibility-onetap-public.php:5844
+msgid "South Korea"
+msgstr "Coreea de Sud"
+
+#: public/class-accessibility-onetap-public.php:5849
+msgid "China"
+msgstr "China"
+
+#: public/class-accessibility-onetap-public.php:5854
+msgid "United Arab Emirates"
+msgstr "Emiratele Arabe Unite"
+
+#: public/class-accessibility-onetap-public.php:5859
+msgid "Russia"
+msgstr "Rusia"
+
+#: public/class-accessibility-onetap-public.php:5864
+msgid "India"
+msgstr "India"
+
+#: public/class-accessibility-onetap-public.php:5869
+msgid "Ukraine"
+msgstr "Ucraina"
+
+#: public/class-accessibility-onetap-public.php:5874
+msgid "Serbia"
+msgstr "Serbia"
+
+#: public/class-accessibility-onetap-public.php:5879
+msgid "United Kingdom"
+msgstr "Regatul Unit"
+
+#: public/class-accessibility-onetap-public.php:5884
+msgid "Iran"
+msgstr "Iran"
+
+#: public/class-accessibility-onetap-public.php:5889
+msgid "Israel"
+msgstr "Israel"
+
+#: public/class-accessibility-onetap-public.php:5894
+msgid "North Macedonia"
+msgstr "Macedonia de Nord"
+
+#: public/class-accessibility-onetap-public.php:5899
+msgid "Thailand"
+msgstr "Thailanda"
+
+#: public/class-accessibility-onetap-public.php:5904
+msgid "Vietnam"
+msgstr "Vietnam"
+
+#: public/class-accessibility-onetap-public.php:5909
+msgid "Bangladesh"
+msgstr "Bangladesh"
+
+#: public/class-accessibility-onetap-public.php:5914
+msgid "Philippines"
+msgstr "Filipine"
+
+#: public/class-accessibility-onetap-public.php:5919
+msgid "Pakistan"
+msgstr "Pakistan"
+
+#: public/class-accessibility-onetap-public.php:5999
+msgid "Close"
+msgstr "Închide"
+
+#: public/class-accessibility-onetap-public.php:6029
 msgid "Powered by"
 msgstr "Cu tehnologie de la"
 
-#: public/class-accessibility-onetap-public.php:6027
+#: public/class-accessibility-onetap-public.php:6064
 msgid "Back"
 msgstr "Înapoi"
 
-#: public/class-accessibility-onetap-public.php:6043
+#: public/class-accessibility-onetap-public.php:6080
 msgid "How long do you want to hide the toolbar?"
 msgstr "Cât timp dorești să ascunzi bara de accesibilitate?"
 
-#: public/class-accessibility-onetap-public.php:6047
+#: public/class-accessibility-onetap-public.php:6084
 msgid "Hide Toolbar Duration"
 msgstr "Durata ascunderii barei"
 
-#: public/class-accessibility-onetap-public.php:6051
+#: public/class-accessibility-onetap-public.php:6088
 msgid "Only for this session"
 msgstr "Doar pentru această sesiune"
 
-#: public/class-accessibility-onetap-public.php:6058
+#: public/class-accessibility-onetap-public.php:6095
 msgid "24 hours"
 msgstr "24 de ore"
 
-#: public/class-accessibility-onetap-public.php:6065
+#: public/class-accessibility-onetap-public.php:6102
 msgid "A Week"
 msgstr "O săptămână"
 
-#: public/class-accessibility-onetap-public.php:6070
+#: public/class-accessibility-onetap-public.php:6107
 msgid "Not Now"
 msgstr "Nu acum"
 
-#: public/class-accessibility-onetap-public.php:6257
+#: public/class-accessibility-onetap-public.php:6290
 msgid "Increase Font Size"
 msgstr "Mărește dimensiunea fontului"
 
-#: public/class-accessibility-onetap-public.php:6258
-#: public/class-accessibility-onetap-public.php:6297
+#: public/class-accessibility-onetap-public.php:6291
+#: public/class-accessibility-onetap-public.php:6330
 msgid "+"
 msgstr "+"
 
-#: public/class-accessibility-onetap-public.php:6263
+#: public/class-accessibility-onetap-public.php:6296
 msgid "Decrease Font Size"
 msgstr "Micșorează dimensiunea fontului"
 
-#: public/class-accessibility-onetap-public.php:6264
-#: public/class-accessibility-onetap-public.php:6303
+#: public/class-accessibility-onetap-public.php:6297
+#: public/class-accessibility-onetap-public.php:6336
 msgid "-"
 msgstr "-"
 
-#: public/class-accessibility-onetap-public.php:6296
+#: public/class-accessibility-onetap-public.php:6329
 msgid "Increase Line Height"
 msgstr "Mărește înălțimea rândului"
 
-#: public/class-accessibility-onetap-public.php:6302
+#: public/class-accessibility-onetap-public.php:6335
 msgid "Decrease Line Height"
 msgstr "Micșorează înălțimea rândului"
 
-#: public/class-accessibility-onetap-public.php:6325
+#: public/class-accessibility-onetap-public.php:6358
 msgid "Cursor"
 msgstr "Cursor"
 
-#: public/class-accessibility-onetap-public.php:6521
+#: public/class-accessibility-onetap-public.php:6550
 msgid "Choose..."
 msgstr "Auswählen..."
 
-#: public/class-accessibility-onetap-public.php:6522
+#: public/class-accessibility-onetap-public.php:6551
 msgid "Main Content"
 msgstr "Hauptinhalt"
 
-#: public/class-accessibility-onetap-public.php:6523
+#: public/class-accessibility-onetap-public.php:6552
 msgid "Navigation"
 msgstr "Navigation"
 
-#: public/class-accessibility-onetap-public.php:6524
+#: public/class-accessibility-onetap-public.php:6553
 msgid "Footer"
 msgstr "Fußzeile"
 
-#: public/class-accessibility-onetap-public.php:6533
+#: public/class-accessibility-onetap-public.php:6562
 msgid "Reset Settings"
 msgstr "Resetează setările"
+
+#~ msgid ""
+#~ "Hey!\n"
+#~ "\t\t\t\t\tWe’re happy that you’re using OneTap. We'd like to take this "
+#~ "opportunity to kindly ask for a 5-star rating on WordPress."
+#~ msgstr ""
+#~ "Salut!\n"
+#~ "\t\t\t\t\tNe bucurăm că folosești OneTap. Am dori să profităm de această "
+#~ "ocazie pentru a te ruga, cu amabilitate, să ne acorzi un rating de 5 "
+#~ "stele pe WordPress."
+
+#~ msgid "It would mean a lot to us."
+#~ msgstr "Ar însemna foarte mult pentru noi."
+
+#~ msgid "Ok, you deserve it"
+#~ msgstr "Ok, îl meritați"
+
+#~ msgid "Already did"
+#~ msgstr "Am făcut deja"
+
+#~ msgid "No, it’s not  good enough"
+#~ msgstr "Nu, nu este suficient de bun"
+
+#~ msgid "Hey! We’re happy that you’re using OneTap!"
+#~ msgstr "Salut! Ne bucurăm că folosești OneTap!"
+
+#~ msgid ""
+#~ "If OneTap helped you make your site more accessible, we’d truly "
+#~ "appreciate a quick review – a good rating would mean a lot to us ❤️"
+#~ msgstr ""
+#~ "Dacă OneTap te‑a ajutat să faci site‑ul tău mai accesibil, am aprecia cu "
+#~ "adevărat o recenzie rapidă – un rating bun ar însemna foarte mult pentru "
+#~ "noi ❤️"
+
+#~ msgid "No, it’s not good enough"
+#~ msgstr "Nu, nu este suficient de bun"
 
 #~ msgid "Edit Module Labels"
 #~ msgstr "Editează etichetele modulelor"
@@ -1750,3 +1762,7 @@ msgstr "Resetează setările"
 
 #~ msgid "Version "
 #~ msgstr "Versiunea "
+
+#: admin/partials/accessibility-status.php:287
+msgid "Optional: If you have your own page for the statement, you can add this shortcode there. The statement is then shown on that page instead of in the toolbar. To do this, simply turn off the switch above."
+msgstr "Opțional: dacă aveți o pagină proprie pentru declarație, puteți adăuga acolo acest shortcode. Declarația va fi afișată atunci pe acea pagină în loc de bara de instrumente. Pentru aceasta, dezactivați pur și simplu comutatorul de mai sus."

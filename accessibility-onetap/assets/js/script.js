@@ -85,6 +85,62 @@
 	const onetapCssVisibilityDecl = /(^|;)\s*visibility\s*:\s*[^;]+;?/;
 	const onetapCssVisibilityValue = /(?:^|;)\s*visibility\s*:\s*([^;]+);?/;
 
+	// Inline declarations OneTap itself adds to the page's elements. Switching a feature
+	// off or "Reset" takes out exactly these and nothing else, so a page's own inline
+	// styles (a block's font, a section's background size, an image's visibility, its own
+	// transitions) stay as the page wrote them.
+	const onetapOwnFontDecl = /^\s*font-family:\s*(?:Roboto|OpenDyslexic),\s*sans-serif\s*!important\s*$/i;
+	const onetapOwnHiddenImageDecl = /^\s*visibility:\s*hidden\s*!important\s*$/i;
+	const onetapOwnBackgroundSizeDecl = /^\s*background-size:\s*0\s+0\s*!important\s*$/i;
+	const onetapOwnTransitionDecl = /^\s*transition:\s*none\s*!important\s*$/i;
+	const onetapOwnAnimationDecl = /^\s*animation:\s*none\s*!important\s*$/i;
+
+	/**
+	 * A style attribute without the declarations `decl` matches.
+	 *
+	 * @param {string} style - The element's style attribute.
+	 * @param {RegExp} decl  - One of OneTap's own declarations.
+	 * @return {string} The style without them.
+	 */
+	function onetapWithoutDecl( style, decl ) {
+		return style
+			.split( ';' )
+			.filter( ( part ) => ! decl.test( part ) )
+			.join( ';' )
+			.trim();
+	}
+
+	/**
+	 * A style attribute with one of OneTap's declarations added after the page's own,
+	 * so it wins while the feature is on and the page's own value is still there after.
+	 *
+	 * @param {string} style    - The element's style attribute, without OneTap's declaration.
+	 * @param {string} declText - The declaration, e.g. "font-family: Roboto, sans-serif !important;".
+	 * @return {string} The new style attribute.
+	 */
+	function onetapWithDecl( style, declText ) {
+		const base = style.trim();
+		if ( ! base ) {
+			return declText;
+		}
+		return ( /;$/.test( base ) ? base : base + ';' ) + ' ' + declText;
+	}
+
+	/**
+	 * Puts one font on every element (Readable Font, Dyslexic Font), or takes it off again.
+	 *
+	 * @param {string|null} font - "Roboto", "OpenDyslexic" or null for the page's own fonts.
+	 */
+	function onetapApplyFont( font ) {
+		$( '*' ).not( onetapSkipElements ).not( 'i, i *' ).each( function() {
+			let style = onetapWithoutDecl( $( this ).attr( 'style' ) || '', onetapOwnFontDecl );
+			if ( font ) {
+				style = onetapWithDecl( style, `font-family: ${ font }, sans-serif !important;` );
+			}
+			onetapPutStyle( this, style );
+		} );
+	}
+
 	/**
 	 * Set or remove the inert attribute on the accessibility nav so that when the panel
 	 * is closed it is skipped in keyboard tab order; when open it can be navigated.
@@ -101,6 +157,17 @@
 		} else {
 			nav.setAttribute( 'inert', '' );
 		}
+
+		// The toggle is a disclosure button for this panel.
+		onetapToggleOpen.attr( 'aria-expanded', isOpen ? 'true' : 'false' );
+	}
+
+	/**
+	 * Close the language list and report the button as collapsed again.
+	 */
+	function onetapCloseLanguageList() {
+		onetapLanguageList.fadeOut( 350 );
+		onetapToggleLanguages.removeClass( 'onetap-active' ).attr( 'aria-expanded', 'false' );
 	}
 
 	/**
@@ -274,11 +341,7 @@
 	// When the close button of the language popup gains focus
 	onetapToggleClose.on( 'focus', function( event ) {
 		event.stopPropagation();
-		$( this ).attr( 'aria-expanded', false );
-
-		$( this ).removeClass( 'onetap-active' );
-		onetapToggleLanguages.removeClass( 'onetap-active' );
-		onetapLanguageList.fadeOut( 350 );
+		onetapCloseLanguageList();
 	} );
 
 	// Open Statement
@@ -322,8 +385,7 @@
 
 	// Prevent auto-close when clicking inside accessibility panel.
 	onetapAccessibility.click( function( event ) {
-		onetapLanguageList.fadeOut( 350 );
-		onetapToggleLanguages.removeClass( 'onetap-active' );
+		onetapCloseLanguageList();
 		if ( ! $( event.target ).closest( '.onetap-reset-settings' ).length ) {
 			event.stopPropagation();
 		}
@@ -358,8 +420,7 @@
 
 		// If clicking outside the language list, close the language list
 		if ( ! isClickInsideLanguages ) {
-			onetapLanguageList.fadeOut( 350 );
-			onetapToggleLanguages.removeClass( 'onetap-active' );
+			onetapCloseLanguageList();
 		}
 	} );
 
@@ -551,17 +612,15 @@
 			}
 		} );
 
-		// Remove active class from the language toggle
-		$( onetapToggleLanguages ).removeClass( 'onetap-active' );
+		// Close the list and hand focus back to the button that opened it.
+		onetapCloseLanguageList();
+		onetapToggleLanguages.trigger( 'focus' );
 
 		// Update the displayed language name
 		$( 'nav.onetap-accessibility header.onetap-header-top .onetap-languages .onetap-text span' ).text( languageName );
 
 		// Update the header content based on the selected language
 		onetapUpdateContentBasedOnLanguage( selectedLanguage );
-
-		// Fade out the language settings panel
-		$( '.onetap-accessibility-settings header.onetap-header-top .onetap-list-of-languages' ).fadeOut( 350 );
 
 		// Updates the 'data-on' and 'data-off' attributes
 		updateLabelModeSwitch();
@@ -593,18 +652,6 @@
 		epilepsySafeMode: '#onetap-box-epilepsy-safe-mode',
 	};
 
-	/**
-	 * Keeps a mode-preset checkbox's reported state in step with its own
-	 * checked property. The checkbox is the switch - the label around it may
-	 * not carry a role, so it may not carry the state either.
-	 *
-	 * @param {Object}  $checkbox - jQuery-wrapped mode preset checkbox.
-	 * @param {boolean} isChecked - True when the mode is enabled.
-	 */
-	function onetapSyncSwitchState( $checkbox, isChecked ) {
-		$checkbox.attr( 'aria-checked', isChecked );
-	}
-
 	// Function to initialize checkboxes based on saved settings
 	function initializeModePresetToggle() {
 		$.each( featureModes, function( key, selector ) {
@@ -614,9 +661,7 @@
 			if ( getDataLocalStorage.dynamicFeatureSet[ key ] ) {
 				checkbox.prop( 'checked', true ).val( 1 );
 				$( selector ).closest( '.onetap-functional-feature' ).addClass( 'onetap-active' );
-				onetapSyncSwitchState( $( selector ), true );
 			} else {
-				onetapSyncSwitchState( $( selector ), false );
 			}
 		} );
 	}
@@ -661,7 +706,6 @@
 						const checkbox = document.querySelector( id );
 						if ( checkbox && checkbox.id !== getID ) {
 							checkbox.checked = false;
-							$( id ).attr( 'aria-checked', false );
 							$( id ).closest( '.onetap-functional-feature' ).removeClass( 'onetap-active' );
 						}
 					} );
@@ -669,7 +713,6 @@
 
 				// Set the checkbox state based on user action (checked or unchecked)
 				$( this ).prop( 'checked', isChecked ).val( isChecked ? 1 : 0 );
-				onetapSyncSwitchState( $( this ), isChecked );
 
 				// Manage the onetap-active class on the container
 				if ( isChecked ) {
@@ -900,6 +943,28 @@
 		location.reload();
 	}
 
+	// The toolbar keys its dictionaries by flag code; these are the ones that
+	// are not already a valid BCP 47 language tag.
+	const onetapLangTags = {
+		se: 'sv', si: 'sl', dk: 'da', gr: 'el', cz: 'cs', ee: 'et', ie: 'ga',
+		gb: 'en-GB', ir: 'fa', il: 'he', vn: 'vi', 'pt-br': 'pt-BR', no: 'nb',
+	};
+
+	/**
+	 * Mark the toolbar with the language it is shown in, so screen readers
+	 * switch voice when it differs from the page (EN 301 549 9.3.1.2).
+	 *
+	 * @param {string} language - Toolbar language code.
+	 */
+	function onetapSetToolbarLang( language ) {
+		if ( ! language ) {
+			return;
+		}
+		const tag = onetapLangTags[ language ] || language;
+		onetapAccessibility.attr( 'lang', tag );
+		onetapToggleOpen.attr( 'lang', tag );
+	}
+
 	// Function to update content based on the selected language
 	onetapUpdateContentBasedOnLanguage( getDataAccessibilityData().information.language );
 	function onetapUpdateContentBasedOnLanguage( language ) {
@@ -937,7 +1002,7 @@
 			// Define an array of selectors and their corresponding data keys
 			const updates = [
 				// Global elements
-				{ selector: 'nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .accessibility-status-wrapper .accessibility-status-text button', text: languageData.global.back },
+				{ selector: 'nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .accessibility-status-wrapper .accessibility-status-text button .onetap-back-label', text: languageData.global.back },
 				{ selector: 'nav.onetap-accessibility.onetap-plugin-onetap .onetap-container .accessibility-status-wrapper .accessibility-status-text button[data-default]', text: languageData.global.default },
 
 				// Header elements
@@ -1042,6 +1107,14 @@
 				{ selector: 'nav.onetap-accessibility .onetap-accessibility-settings .onetap-reset-settings button', text: languageData.features.resetSettings },
 			];
 
+			if ( languageData.header && languageData.header.title ) {
+				onetapToggleOpen.attr( 'aria-label', languageData.header.title );
+			}
+			if ( languageData.global && languageData.global.close ) {
+				onetapToggleClose.attr( 'aria-label', languageData.global.close );
+			}
+			onetapSetToolbarLang( dictionaries[ language ] ? language : onetapAjaxObject.activeLanguage );
+
 			// Update each element with the corresponding text
 			updates.forEach( ( update ) => {
 				$( update.selector ).text( update.text );
@@ -1049,7 +1122,6 @@
 				// Update aria-label for all multi-functional feature title spans
 				if ( update.selector && update.selector.includes( '.onetap-multi-functional-feature' ) && update.selector.includes( '.onetap-title span' ) ) {
 					const $switchLabel = $( update.selector ).parent().parent().parent().parent().find( '.onetap-right .label-mode-switch' );
-					$switchLabel.attr( 'aria-label', update.text );
 					// Keep the visually hidden label text in sync so the control keeps a real label.
 					$switchLabel.find( '.onetap-visually-hidden' ).text( update.text );
 				}
@@ -1798,45 +1870,14 @@
 			return;
 		}
 
-		// Check if the key is 'readableFont'. If it is, the function will proceed with font size adjustments.
 		if ( 'readableFont' === key ) {
-			// Update style for all elements except specific ones
-			$( '*' ).not( onetapSkipElements ).not( 'i, i *' ).each( function() {
-				let currentStyle = $( this ).attr( 'style' ) || '';
-
-				if ( ! accessibilityDataKey ) {
-					// Check if the element has a style attribute and if it ends with a semicolon
-					if ( currentStyle.trim() && ! /;$/.test( currentStyle.trim() ) ) {
-						currentStyle += ';';
-					}
-
-					if ( getDataAccessibilityData().dyslexicFont ) {
-						currentStyle = currentStyle.replace( 'font-family: Roboto, sans-serif !important;', 'font-family: OpenDyslexic, sans-serif !important;' );
-					} else {
-						// Remove the font-family if accessibilityDataKey is 0
-						currentStyle = currentStyle.replace( /font-family:\s*[^;]+;?/, '' );
-					}
-				} else if ( accessibilityDataKey ) {
-					// Check if the element has a style attribute and if it ends with a semicolon
-					if ( currentStyle.trim() && ! /;$/.test( currentStyle.trim() ) ) {
-						currentStyle += ';';
-					}
-
-					if ( /font-family:\s*[^;]+;?/.test( currentStyle ) ) {
-						// If it exists, replace the existing font-family with the new value
-						currentStyle = currentStyle.replace( /font-family:\s*[^;]+;?/, 'font-family: Roboto, sans-serif !important;' );
-					} else {
-						// If font-family is not present, append it to the style attribute
-						currentStyle += ' font-family: Roboto, sans-serif !important;';
-					}
-				}
-
-				// Trim any extra spaces and ensure there's no trailing space
-				currentStyle = currentStyle.trim();
-
-				// Set the updated style attribute back to the element
-				$( this ).attr( 'style', currentStyle );
-			} );
+			// Readable Font wins over Dyslexic Font; switching it off hands back to Dyslexic
+			// Font when that is on, otherwise to the page's own fonts.
+			if ( accessibilityDataKey ) {
+				onetapApplyFont( 'Roboto' );
+			} else {
+				onetapApplyFont( getDataAccessibilityData().dyslexicFont ? 'OpenDyslexic' : null );
+			}
 		}
 	}
 
@@ -1847,36 +1888,8 @@
 			return;
 		}
 
-		// Check if the key is 'dyslexicFont'. If it is, the function will proceed with font size adjustments.
 		if ( 'dyslexicFont' === key && ! getDataAccessibilityData().readableFont ) {
-			// Update style for all elements except specific ones
-			$( '*' ).not( onetapSkipElements ).not( 'i, i *' ).each( function() {
-				let currentStyle = $( this ).attr( 'style' ) || '';
-
-				if ( ! accessibilityDataKey ) {
-					// Remove the font-family if accessibilityDataKey is 0
-					currentStyle = currentStyle.replace( /font-family:\s*[^;]+;?/, '' );
-				} else if ( accessibilityDataKey ) {
-					// Check if the element has a style attribute and if it ends with a semicolon
-					if ( currentStyle.trim() && ! /;$/.test( currentStyle.trim() ) ) {
-						currentStyle += ';';
-					}
-
-					if ( /font-family:\s*[^;]+;?/.test( currentStyle ) ) {
-						// If it exists, replace the existing font-family with the new value
-						currentStyle = currentStyle.replace( /font-family:\s*[^;]+;?/, 'font-family: OpenDyslexic, sans-serif !important;' );
-					} else {
-						// If font-family is not present, append it to the style attribute
-						currentStyle += ' font-family: OpenDyslexic, sans-serif !important;';
-					}
-				}
-
-				// Trim any extra spaces and ensure there's no trailing space
-				currentStyle = currentStyle.trim();
-
-				// Set the updated style attribute back to the element
-				$( this ).attr( 'style', currentStyle );
-			} );
+			onetapApplyFont( accessibilityDataKey ? 'OpenDyslexic' : null );
 		}
 	}
 
@@ -2191,6 +2204,42 @@
 		}
 	}
 
+	// The two declarations Highlight Links adds to a link. Only exactly these are
+	// taken out again, so a link's own inline colours (a page builder's button
+	// background, an icon colour) stay as the page wrote them.
+	const onetapHighlightLinkDecl = /^\s*(?:background:\s*#f7ff00|color:\s*#000)\s*!important\s*$/i;
+
+	/**
+	 * A style attribute without what Highlight Links added to it.
+	 *
+	 * @param {string} style - The element's style attribute.
+	 * @return {string} The same style without the highlight declarations.
+	 */
+	function onetapWithoutHighlightLinkStyle( style ) {
+		return style
+			.split( ';' )
+			.filter( ( part ) => ! onetapHighlightLinkDecl.test( part ) )
+			.join( ';' )
+			.trim();
+	}
+
+	/**
+	 * Writes a style attribute only when it changed, and drops it when empty.
+	 *
+	 * @param {Element} el    - The element.
+	 * @param {string}  style - The new style attribute.
+	 */
+	function onetapPutStyle( el, style ) {
+		if ( ( el.getAttribute( 'style' ) || '' ) === style ) {
+			return;
+		}
+		if ( style ) {
+			el.setAttribute( 'style', style );
+		} else {
+			el.removeAttribute( 'style' );
+		}
+	}
+
 	// This function adjusts the highlight links based on the 'highlightLinks'
 	function onetapHighlightLinks( key, accessibilityDataKey ) {
 		// if value off, return.
@@ -2200,68 +2249,37 @@
 
 		// Check if the key is 'highlightLinks'. If it is, the function will proceed with font size adjustments.
 		if ( 'highlightLinks' === key ) {
-			// Update style for all elements except specific ones
+			// Update style for all elements except specific ones. The link's own
+			// declarations stay; the highlight comes last with !important, so it
+			// wins while the feature is on and leaves no trace when it is off.
 			$( 'a, a *' ).not( onetapSkipElements ).each( function() {
-				let currentStyle = $( this ).attr( 'style' ) || '';
+				let currentStyle = onetapWithoutHighlightLinkStyle( $( this ).attr( 'style' ) || '' );
 
-				if ( ! accessibilityDataKey ) {
-					// Remove the background and color if accessibilityDataKey is 0
-					currentStyle = currentStyle.replace( /background:\s*[^;]+;?/, '' );
-					currentStyle = currentStyle.replace( /color:\s*[^;]+;?/, '' );
-				} else if ( accessibilityDataKey ) {
-					// Remove the background and color
-					currentStyle = currentStyle.replace( /background:\s*[^;]+;?/, '' );
-					currentStyle = currentStyle.replace( /color:\s*[^;]+;?/, '' );
-
-					// Check if the element has a style attribute and if it ends with a semicolon
-					if ( currentStyle.trim() && ! /;$/.test( currentStyle.trim() ) ) {
+				if ( accessibilityDataKey ) {
+					if ( currentStyle && ! /;$/.test( currentStyle ) ) {
 						currentStyle += ';';
 					}
-
-					// Handle background
-					if ( /background:\s*[^;]+;?/.test( currentStyle ) ) {
-						// If it exists, replace the existing background with the new value
-						currentStyle = currentStyle.replace( /background:\s*[^;]+;?/, 'background: #f7ff00 !important;' );
-					} else {
-						// If background is not present, append it to the style attribute
-						currentStyle += ' background: #f7ff00 !important;';
-					}
-
-					// Handle color
-					if ( /color:\s*[^;]+;?/.test( currentStyle ) ) {
-						// If it exists, replace the existing color with the new value
-						currentStyle = currentStyle.replace( /color:\s*[^;]+;?/, 'color: #000 !important;' );
-					} else {
-						// If color is not present, append it to the style attribute
-						currentStyle += ' color: #000 !important;';
-					}
+					currentStyle = ( currentStyle + ' background: #f7ff00 !important; color: #000 !important;' ).trim();
 				}
 
-				// Trim any extra spaces and ensure there's no trailing space
-				currentStyle = currentStyle.trim();
-
-				// Set the updated style attribute back to the element
-				$( this ).attr( 'style', currentStyle );
+				onetapPutStyle( this, currentStyle );
 			} );
 
 			// SVG icons inside links are colored through `fill`/`stroke`
 			$( 'a svg, a img[src*=".svg" i]' ).not( onetapSkipElements ).each( function() {
-				let svgStyle = $( this ).attr( 'style' ) || '';
-
 				// Always remove a previously injected color first so toggling the
 				// feature off restores the original icon colors.
-				svgStyle = svgStyle.replace( /color:\s*#000\s*!important;?/g, '' );
+				let svgStyle = onetapWithoutHighlightLinkStyle( $( this ).attr( 'style' ) || '' );
 
 				if ( accessibilityDataKey ) {
 					// Ensure the existing style ends with a semicolon before appending.
-					if ( svgStyle.trim() && ! /;$/.test( svgStyle.trim() ) ) {
+					if ( svgStyle && ! /;$/.test( svgStyle ) ) {
 						svgStyle += ';';
 					}
-					svgStyle += ' color: #000 !important;';
+					svgStyle = ( svgStyle + ' color: #000 !important;' ).trim();
 				}
 
-				svgStyle = svgStyle.trim();
-				$( this ).attr( 'style', svgStyle );
+				onetapPutStyle( this, svgStyle );
 			} );
 		}
 	}
@@ -2814,62 +2832,25 @@
 			return;
 		}
 
-		// Check if the key is 'hideImages'. If it is, the function will proceed with font size adjustments.
 		if ( 'hideImages' === key ) {
-			// Update style for all elements except specific ones
+			// Images: hidden while the feature is on; the image's own visibility stays in
+			// its style attribute and counts again once the feature is off.
 			$( 'img' ).not( onetapSkipElements ).each( function() {
-				let currentStyle = $( this ).attr( 'style' ) || '';
-				if ( ! accessibilityDataKey ) {
-					// Remove the visibility if accessibilityDataKey is 0
-					currentStyle = currentStyle.replace( onetapCssVisibilityDecl, ( match, delim ) => delim );
-				} else if ( accessibilityDataKey ) {
-					// Check if the element has a style attribute and if it ends with a semicolon
-					if ( currentStyle.trim() && ! /;$/.test( currentStyle.trim() ) ) {
-						currentStyle += ';';
-					}
-
-					if ( onetapCssVisibilityDecl.test( currentStyle ) ) {
-						// If it exists, replace the existing visibility with the new value
-						currentStyle = currentStyle.replace( onetapCssVisibilityDecl, ( match, delim ) => delim + ( delim ? ' ' : '' ) + 'visibility: hidden !important;' );
-					} else {
-						// If visibility is not present, append it to the style attribute
-						currentStyle += ' visibility: hidden !important;';
-					}
+				let style = onetapWithoutDecl( $( this ).attr( 'style' ) || '', onetapOwnHiddenImageDecl );
+				if ( accessibilityDataKey ) {
+					style = onetapWithDecl( style, 'visibility: hidden !important;' );
 				}
-
-				// Trim any extra spaces and ensure there's no trailing space
-				currentStyle = currentStyle.trim();
-
-				// Set the updated style attribute back to the element
-				$( this ).attr( 'style', currentStyle );
+				onetapPutStyle( this, style );
 			} );
 
-			// Update style for all elements except specific ones
+			// Background images: shrunk to nothing the same way, the element's own
+			// background-size (e.g. "cover" from a page builder) stays.
 			$( '*' ).not( onetapSkipElements ).each( function() {
-				let currentStyle = $( this ).attr( 'style' ) || '';
-				if ( ! accessibilityDataKey ) {
-					// Remove the background-size if accessibilityDataKey is 0
-					currentStyle = currentStyle.replace( /background-size:\s*[^;]+;?/, '' );
-				} else if ( accessibilityDataKey ) {
-					// Check if the element has a style attribute and if it ends with a semicolon
-					if ( currentStyle.trim() && ! /;$/.test( currentStyle.trim() ) ) {
-						currentStyle += ';';
-					}
-
-					if ( /background-size:\s*[^;]+;?/.test( currentStyle ) ) {
-						// If it exists, replace the existing background-size with the new value
-						currentStyle = currentStyle.replace( /background-size:\s*[^;]+;?/, 'background-size: 0 0 !important;' );
-					} else {
-						// If background-size is not present, append it to the style attribute
-						currentStyle += ' background-size: 0 0 !important;';
-					}
+				let style = onetapWithoutDecl( $( this ).attr( 'style' ) || '', onetapOwnBackgroundSizeDecl );
+				if ( accessibilityDataKey ) {
+					style = onetapWithDecl( style, 'background-size: 0 0 !important;' );
 				}
-
-				// Trim any extra spaces and ensure there's no trailing space
-				currentStyle = currentStyle.trim();
-
-				// Set the updated style attribute back to the element
-				$( this ).attr( 'style', currentStyle );
+				onetapPutStyle( this, style );
 			} );
 		}
 	}
@@ -2890,6 +2871,78 @@
 				$( 'body' ).addClass( 'onetap-highlight-all' );
 			}
 		}
+	}
+
+	/**
+	 * The voices the browser offers, cached.
+	 *
+	 * Chrome answers the first getVoices() call with an empty list and fires
+	 * `voiceschanged` once its speech engine has finished enumerating, so the
+	 * list is read again on that event rather than trusted once at load.
+	 *
+	 * @type {Object[]}
+	 */
+	let onetapSpeechVoices = [];
+
+	/** Re-reads the voice list, keeping the last non-empty answer. */
+	function onetapRefreshSpeechVoices() {
+		if ( ! ( 'speechSynthesis' in window ) ) {
+			return;
+		}
+
+		const voices = window.speechSynthesis.getVoices();
+		if ( voices && voices.length ) {
+			onetapSpeechVoices = voices;
+		}
+	}
+
+	if ( 'speechSynthesis' in window ) {
+		onetapRefreshSpeechVoices();
+
+		if ( 'function' === typeof window.speechSynthesis.addEventListener ) {
+			window.speechSynthesis.addEventListener( 'voiceschanged', onetapRefreshSpeechVoices );
+		} else {
+			window.speechSynthesis.onvoiceschanged = onetapRefreshSpeechVoices;
+		}
+	}
+
+	/**
+	 * Picks the voice that speaks `tag`, or null when the device has none.
+	 *
+	 * Setting only `utterance.lang` is not enough: with no voice on the
+	 * utterance the browser is free to use its default one, and an English
+	 * voice handed Greek text reads out the character names instead of the
+	 * words. So the voice is named here.
+	 *
+	 * @param {string} tag - A BCP 47 language tag, e.g. "el-GR".
+	 * @return {Object|null} The voice to speak with, or null.
+	 */
+	function onetapFindSpeechVoice( tag ) {
+		onetapRefreshSpeechVoices();
+
+		// "el", "EL-gr" and "el_GR" all mean Greek; engines differ on which
+		// spelling they report.
+		const normalize = ( value ) => String( value || '' ).trim().toLowerCase().replace( /_/g, '-' );
+		const wanted = normalize( tag );
+
+		if ( ! wanted || ! onetapSpeechVoices.length ) {
+			return null;
+		}
+
+		const primary = wanted.split( '-' )[ 0 ];
+		const candidates = onetapSpeechVoices.filter( ( voice ) => normalize( voice.lang ).split( '-' )[ 0 ] === primary );
+
+		// One language can offer hundreds of voices in no particular order -
+		// eSpeak alone ships dozens of "Greek+Demonic" style variants - so the
+		// region asked for wins, then the visitor's own default voice, then a
+		// plain voice rather than a named variant of one.
+		return (
+			candidates.find( ( voice ) => normalize( voice.lang ) === wanted ) ||
+			candidates.find( ( voice ) => voice.default ) ||
+			candidates.find( ( voice ) => -1 === String( voice.name || '' ).indexOf( '+' ) ) ||
+			candidates[ 0 ] ||
+			null
+		);
 	}
 
 	// Check if Text-to-Speech is supported
@@ -3054,11 +3107,19 @@
 						// Get the BCP 47 language code, fallback to 'en-US' if not found
 						const speechLanguage = languageMap[ selectedLanguage ] || 'en-US';
 
+						// A voice for that language, or an English one when the
+						// browser or the operating system has none.
+						const speechVoice = onetapFindSpeechVoice( speechLanguage ) || onetapFindSpeechVoice( 'en-US' );
+
 						// Use Web Speech API to convert the text to speech
 						const speech = new SpeechSynthesisUtterance( textToSpeak );
 
-						// Set the language for speech synthesis
-						speech.lang = speechLanguage;
+						// Set the language for speech synthesis, and the voice
+						// that goes with it.
+						speech.lang = speechVoice ? speechVoice.lang : speechLanguage;
+						if ( speechVoice ) {
+							speech.voice = speechVoice;
+						}
 
 						// Remove onetap-highlight when speech ends
 						speech.onend = function() {
@@ -3285,59 +3346,17 @@
 				onetapResumeAutoplayingMedia();
 			}
 
-			// Update style for all elements except specific ones
+			// Transitions and animations stop while the feature is on; an element's own
+			// transition or animation in its style attribute is left in place.
 			$( '*' ).not( onetapSkipElements ).each( function() {
-				// Transition.
-				let currentStyle1 = $( this ).attr( 'style' ) || '';
-				if ( ! accessibilityDataKey ) {
-					// Remove the background and color if accessibilityDataKey is 0
-					currentStyle1 = currentStyle1.replace( /transition:\s*[^;]+;?/, '' );
-				} else if ( accessibilityDataKey ) {
-					// Check if the element has a style attribute and if it ends with a semicolon
-					if ( currentStyle1.trim() && ! /;$/.test( currentStyle1.trim() ) ) {
-						currentStyle1 += ';';
-					}
-
-					if ( /transition:\s*[^;]+;?/.test( currentStyle1 ) ) {
-						// If it exists, replace the existing transition with the new value
-						currentStyle1 = currentStyle1.replace( /transition:\s*[^;]+;?/, 'transition: none !important;' );
-					} else {
-						// If transition is not present, append it to the style attribute
-						currentStyle1 += ' transition: none !important;';
-					}
+				let style = $( this ).attr( 'style' ) || '';
+				style = onetapWithoutDecl( style, onetapOwnTransitionDecl );
+				style = onetapWithoutDecl( style, onetapOwnAnimationDecl );
+				if ( accessibilityDataKey ) {
+					style = onetapWithDecl( style, 'transition: none !important;' );
+					style = onetapWithDecl( style, 'animation: none !important;' );
 				}
-
-				// Trim any extra spaces and ensure there's no trailing space
-				currentStyle1 = currentStyle1.trim();
-
-				// Set the updated style attribute back to the element
-				$( this ).attr( 'style', currentStyle1 );
-
-				// Animations.
-				let currentStyle2 = $( this ).attr( 'style' ) || '';
-				if ( ! accessibilityDataKey ) {
-					// Remove the background and color if accessibilityDataKey is 0
-					currentStyle2 = currentStyle2.replace( /animation:\s*[^;]+;?/, '' );
-				} else if ( accessibilityDataKey ) {
-					// Check if the element has a style attribute and if it ends with a semicolon
-					if ( currentStyle2.trim() && ! /;$/.test( currentStyle2.trim() ) ) {
-						currentStyle2 += ';';
-					}
-
-					if ( /animation:\s*[^;]+;?/.test( currentStyle2 ) ) {
-						// If it exists, replace the existing animation with the new value
-						currentStyle2 = currentStyle2.replace( /animation:\s*[^;]+;?/, 'animation: none !important;' );
-					} else {
-						// If animation is not present, append it to the style attribute
-						currentStyle2 += ' animation: none !important;';
-					}
-				}
-
-				// Trim any extra spaces and ensure there's no trailing space
-				currentStyle2 = currentStyle2.trim();
-
-				// Set the updated style attribute back to the element
-				$( this ).attr( 'style', currentStyle2 );
+				onetapPutStyle( this, style );
 			} );
 		}
 	}
@@ -3778,7 +3797,6 @@
 					const checkbox = document.querySelector( id );
 					if ( checkbox ) {
 						checkbox.checked = false;
-						$( id ).attr( 'aria-checked', false );
 					}
 				} );
 
@@ -3900,11 +3918,9 @@
 						}
 					}
 
-					// Reset (Readable Font & Dyslexic Font)
-					currentStyle = currentStyle.replace( /font-family:\s*[^;]+;?/, '' );
-
-					// Reset (Hide Images)
-					currentStyle = currentStyle.replace( /background-size:\s*[^;]+;?/, '' );
+					// Reset (Readable Font & Dyslexic Font, Hide Images): only what OneTap added.
+					currentStyle = onetapWithoutDecl( currentStyle, onetapOwnFontDecl );
+					currentStyle = onetapWithoutDecl( currentStyle, onetapOwnBackgroundSizeDecl );
 
 					// Reset (Visibility): restore original inline visibility if available, otherwise remove only plugin-added visibility
 					const originalInlineVisibility = this.dataset && this.dataset.originalInlineVisibility ? this.dataset.originalInlineVisibility : '';
@@ -3925,9 +3941,9 @@
 						}
 					}
 
-					// Reset (Stop Animations)
-					currentStyle = currentStyle.replace( /transition:\s*[^;]+;?/, '' );
-					currentStyle = currentStyle.replace( /animation:\s*[^;]+;?/, '' );
+					// Reset (Stop Animations): only what OneTap added.
+					currentStyle = onetapWithoutDecl( currentStyle, onetapOwnTransitionDecl );
+					currentStyle = onetapWithoutDecl( currentStyle, onetapOwnAnimationDecl );
 
 					// Trim any extra spaces and ensure there's no trailing space
 					currentStyle = currentStyle.trim();
@@ -3943,31 +3959,14 @@
 
 				// Remove style inline
 				$( 'a, a *' ).not( onetapSkipElements ).each( function() {
-					let currentStyle = $( this ).attr( 'style' ) || '';
-
-					// Reset (Highlight Links)
-					currentStyle = currentStyle.replace( /background:\s*[^;]+;?/, '' );
-					currentStyle = currentStyle.replace( /color:\s*[^;]+;?/, '' );
-
-					// Trim any extra spaces and ensure there's no trailing space
-					currentStyle = currentStyle.trim();
-
-					// Set the updated style attribute back to the element
-					$( this ).attr( 'style', currentStyle );
+					// Reset (Highlight Links): only what the feature added; the
+					// link's own inline colours stay.
+					onetapPutStyle( this, onetapWithoutHighlightLinkStyle( $( this ).attr( 'style' ) || '' ) );
 				} );
 
-				// Remove style inline
+				// Reset (Hide Images): only the visibility OneTap added; an image's own stays.
 				$( 'img' ).not( onetapSkipElements ).each( function() {
-					let currentStyle = $( this ).attr( 'style' ) || '';
-
-					// Reset (Hide Images)
-					currentStyle = currentStyle.replace( onetapCssVisibilityDecl, ( match, delim ) => delim );
-
-					// Trim any extra spaces and ensure there's no trailing space
-					currentStyle = currentStyle.trim();
-
-					// Set the updated style attribute back to the element
-					$( this ).attr( 'style', currentStyle );
+					onetapPutStyle( this, onetapWithoutDecl( $( this ).attr( 'style' ) || '', onetapOwnHiddenImageDecl ) );
 				} );
 
 				// ============= Content =============
@@ -4103,15 +4102,10 @@
 		$( '.onetap-container-toggle' ).show();
 	}
 
-	// This script enhances the accessibility of the "Hide Toolbar Duration" options.
-	$( '.toolbar-duration-option' ).on( 'keydown', function( e ) {
-		if ( e.key === 'Enter' || e.code === 'Space' || e.keyCode === 32 ) {
-			e.preventDefault();
-			// Uncheck all radios
-			$( '.toolbar-duration-option' ).attr( 'aria-checked', 'false' ).find( 'input[type="radio"]' ).prop( 'checked', false );
-
-			// Check the current one
-			$( this ).attr( 'aria-checked', 'true' ).find( 'input[type="radio"]' ).prop( 'checked', true );
-		}
+	// The radios are native and keyboard-operable; arrow keys change the
+	// selection without a click, so keep the highlighted card in step.
+	$( 'input[name="hide_toolbar_duration"]' ).on( 'change', function() {
+		$( '.toolbar-duration-option' ).removeClass( 'active' );
+		$( this ).closest( '.toolbar-duration-option' ).addClass( 'active' );
 	} );
 }( jQuery ) );

@@ -147,21 +147,27 @@ body.wp-admin .wrap .options-wrapper select:focus {
 
 .wrap form .mycontainer .right-column .box-information .setting-description a, body.wp-admin .wrap .options-wrapper .setting-description a {
   color: #0048FE;
-  text-decoration: none;
-  border-bottom: solid 1px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border: 0;
 }
 
 .wrap form .mycontainer .right-column .box-information .setting-description a:hover, body.wp-admin .wrap .options-wrapper .setting-description a:hover {
-  border-bottom: solid 2px;
+  text-decoration-thickness: 2px;
 }
 
 .wrap form .mycontainer .right-column .box-information .setting-description a:focus, body.wp-admin .wrap .options-wrapper .setting-description a:focus {
   color: #0048FE;
-  text-decoration: none;
-  border-bottom: solid 2px;
-  border-top: solid 0;
-  border-right: solid 0;
-  border-left: solid 0;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+
+.wrap form .mycontainer .right-column .box-information .setting-description a:focus-visible, body.wp-admin .wrap .options-wrapper .setting-description a:focus-visible {
+  outline: 2px solid #0048FE;
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /**
@@ -541,9 +547,13 @@ body.wp-admin .wrap a:focus,
 body.wp-admin .wrap a:focus .media-icon img,
 body.wp-admin .wrap a:focus .plugin-icon,
 body.wp-admin .wrap .wp-person a:focus .gravatar {
-  border: 1px solid #2057d1;
   box-shadow: none;
   outline: none;
+}
+
+body.wp-admin .wrap a:focus-visible {
+  outline: 2px solid #2057d1;
+  outline-offset: 2px;
 }
 
 body.wp-admin .wrap .preview-viewport {
@@ -1735,9 +1745,13 @@ header .mycontainer .myrow.two .box-save-changes {
 .setting-control.feature_card .boxes .box .right .box-button-link a:focus .media-icon img,
 .setting-control.feature_card .boxes .box .right .box-button-link a:focus .plugin-icon,
 .setting-control.feature_card .boxes .box .right .box-button-link .wp-person a:focus .gravatar {
-  border: 1px solid #2057d1;
   box-shadow: none;
   outline: none;
+}
+
+.setting-control.feature_card .boxes .box .right .box-button-link a:focus-visible {
+  outline: 2px solid #2057d1;
+  outline-offset: 2px;
 }
 
 @media only screen and (max-width: 768px) {
@@ -4268,18 +4282,91 @@ header .mycontainer .myrow.two .box-save-changes {
   height: 17px;
 }
 
-.wrap form .mycontainer .left-column .note {
-  position: absolute;
-  left: 28px;
-  margin-top: 42px;
-  padding-right: 58px;
+.wrap form .mycontainer .left-stack {
+  display: flex;
+  flex-direction: column;
   width: 368px;
+}
+
+.wrap form .mycontainer .left-stack > .note {
   display: block;
+  margin-top: 18px;
   color: #4b5563;
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
   line-height: 20px;
+}
+
+.wrap form .mycontainer .statement-shortcode-card {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.wrap form .mycontainer .statement-shortcode-card .statement-shortcode-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.wrap form .mycontainer .statement-shortcode-card .statement-shortcode-head .label {
+  color: #181D27;
+  font-weight: 500;
+}
+
+.wrap form .mycontainer .statement-shortcode-card .statement-shortcode-help {
+  position: relative;
+  display: inline-flex;
+  color: #4b5563;
+  cursor: help;
+}
+
+.wrap form .mycontainer .statement-shortcode-card .statement-shortcode-help svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wrap form .mycontainer .statement-shortcode-card .statement-shortcode-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 2;
+  width: 260px;
+  transform: translateX(-50%);
+  padding: 12px;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+.wrap form .mycontainer .statement-shortcode-card .statement-shortcode-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 8px);
+  border-top: 8px solid #111;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+}
+
+.wrap form .mycontainer .statement-shortcode-card .statement-shortcode-help:hover .statement-shortcode-tooltip, .wrap form .mycontainer .statement-shortcode-card:focus-within .statement-shortcode-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.wrap form .mycontainer .statement-shortcode-card input[readonly] {
+  width: 100%;
+  font-family: monospace;
+  background: #fff;
 }
 
 .wrap form .mycontainer .right-column {
@@ -4341,10 +4428,8 @@ header .mycontainer .myrow.two .box-save-changes {
     overflow: hidden;
   }
 
-  .wrap form .mycontainer .left-column .note {
-    position: static;
+  .wrap form .mycontainer .left-stack {
     width: 100%;
-    margin: 15px 0 0 0;
   }
 }
 
@@ -4355,7 +4440,8 @@ header .mycontainer .myrow.two .box-save-changes {
   }
 
   .wrap form .mycontainer .left-column,
-  .wrap form .mycontainer .right-column {
+  .wrap form .mycontainer .right-column,
+  .wrap form .mycontainer .statement-shortcode-card {
     padding: 15px;
   }
 
@@ -4466,7 +4552,7 @@ header .mycontainer .myrow.two .box-save-changes {
   display: none;
   position: sticky;
   position: -webkit-sticky;
-  top: 140px;
+  top: 199px;
   width: 350px;
   height: 412px;
   border-radius: 16px;

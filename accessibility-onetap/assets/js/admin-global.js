@@ -11,31 +11,6 @@
 		document.cookie = 'onetap_pro_banner_dismissed=1; max-age=' + oneWeekInSeconds + '; path=/; SameSite=Lax';
 	} );
 
-	// Notice close.
-	$( document ).on( 'click', '.notice-onetap .notice-dismiss, .notice-onetap .already-did', function() {
-		// Hide notice.
-		$( '.notice-onetap' ).slideUp( 300 );
-
-		$.ajax( {
-			// eslint-disable-next-line no-undef
-			url: adminLocalize.ajaxUrl,
-			type: 'POST',
-			data: {
-				action: 'onetap_action_dismiss_notice',
-				// eslint-disable-next-line no-undef
-				mynonce: adminLocalize.ajaxNonce,
-			},
-			success( response ) {
-				// eslint-disable-next-line no-console
-				console.log( 'Ajax success:', response );
-			},
-			error( error ) {
-				// eslint-disable-next-line no-console
-				console.error( 'Ajax error:', error );
-			},
-		} );
-	} );
-
 	// Review banner: "Leave a Review" button.
 	$( document ).on( 'click', '#onetap-review-leave-review', function() {
 		// Hide banner immediately.
@@ -72,7 +47,7 @@
 		// Hide banner immediately.
 		$( '#onetap-review-banner' ).slideUp( 300 );
 
-		// Send AJAX request to set next show date to +1 hour.
+		// Send AJAX request to set the next show date 30 days out.
 		$.ajax( {
 			// eslint-disable-next-line no-undef
 			url: adminLocalize.ajaxUrl,
@@ -93,14 +68,15 @@
 		} );
 	} );
 
-	// Review banner: "Don't show again" button.
+	// Review banner: "Don't show again" button, which postpones the banner by
+	// 30 days as well.
 	$( document ).on( 'click', '#onetap-review-dont-show', function( e ) {
 		e.preventDefault();
 
 		// Hide banner immediately.
 		$( '#onetap-review-banner' ).slideUp( 300 );
 
-		// Send AJAX request to permanently disable banner.
+		// Send AJAX request to set the next show date 30 days out.
 		$.ajax( {
 			// eslint-disable-next-line no-undef
 			url: adminLocalize.ajaxUrl,
