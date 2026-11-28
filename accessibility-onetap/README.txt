@@ -3,7 +3,7 @@ Contributors: wponetap
 Tags: accessibility widget, web accessibility, accessibility, ada, wp accessibility
 Requires at least: 6.6
 Tested up to:      7.1
-Stable tag:        2.15.0
+Stable tag:        2.15.1
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -217,6 +217,10 @@ Yes. Write to us through [wponetap.com/support](https://wponetap.com/support) or
 5. The toolbar is available in over 40 languages.
 
 == Changelog ==
+
+= 2.15.1 =
+* Fix: The flags in the language switcher now always have a real image source, so the toolbar's markup passes the W3C HTML check. The flags still load only when they are shown.
+* Fix: Removed leftover font attributes from the Letter Spacing icon in the toolbar, which the W3C HTML check reported as invalid. The icon looks exactly the same.
 
 = 2.15.0 =
 * Feature: Publish your accessibility statement on any page with the [onetap_statement] shortcode
@@ -467,6 +471,9 @@ Yes. Write to us through [wponetap.com/support](https://wponetap.com/support) or
 * Initial commit
 
 == Upgrade Notice ==
+
+= 2.15.1 =
+Valid HTML for the flags in the language switcher and the Letter Spacing icon. Your settings stay as they are.
 
 = 2.15.0 =
 Accessibility fixes from a BITV 2.0 audit, a shortcode for your accessibility statement, and Reset no longer removes your page's own link colors and styles. Your settings stay as they are.
